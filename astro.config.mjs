@@ -29,6 +29,13 @@ export default defineConfig({
 	site: siteConfig.url,
 	base: "/",
 	trailingSlash: "always",
+	redirects: {
+		"/posts/python-expert-01/": "/posts/python-network-01/",
+		"/posts/python-expert-02/": "/posts/python-network-02/",
+		"/posts/python-expert-03/": "/posts/python-network-03/",
+		"/posts/python-expert-04/": "/posts/python-network-04/",
+		"/posts/python-expert-05/": "/posts/python-network-05/",
+	},
 	integrations: [
 		tailwind({
 			nesting: true,
