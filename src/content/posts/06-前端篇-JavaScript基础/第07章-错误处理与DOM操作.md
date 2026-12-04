@@ -3,7 +3,7 @@ title: "前端篇（JavaScript） · 第 7 章：错误处理与DOM操作"
 slug: web-js-07
 published: 2026-11-07
 updated: 2026-11-07
-description: "先学会定位和捕获错误（错误类型、try/catch/finally、抛出与堆栈），再集中学习浏览器最核心的 Web API——DOM，包括获取元素、读写属性与内容、增删改节点、操作样式，最后用拼图游戏把这一整套 API 串起来。"
+description: "先学会定位和捕获错误（错误类型、try/catch/finally、抛出与堆栈），再集中学习浏览器最核心的 Web API——DOM，包括获取元素、读写属性与内容、增删改节点，用列表增删和穿梭框练手，再学操作样式，用扑克牌巩固，最后用拼图游戏把这一整套 API 串起来。"
 tags: ["前端篇"]
 category: 前端开发
 draft: false
@@ -14,7 +14,7 @@ lang: zh_CN
 
 ---
 
-> 本章内容：先学会定位和捕获错误（错误类型、try/catch/finally、抛出与堆栈），再集中学习浏览器最核心的 Web API——DOM，包括获取元素、读写属性与内容、增删改节点、操作样式，最后用拼图游戏把这一整套 API 串起来。
+> 本章内容：先学会定位和捕获错误（错误类型、try/catch/finally、抛出与堆栈），再集中学习浏览器最核心的 Web API——DOM，包括获取元素、读写属性与内容、增删改节点，用列表增删和穿梭框练手，再学操作样式，用扑克牌巩固，最后用拼图游戏把这一整套 API 串起来。
 
 ## 7.1 运行错误与调试
 
@@ -1059,9 +1059,367 @@ HTML5 建议自定义属性统一加 `data-` 前缀。好处是**好阅读**—�
 
 `document.createDocumentFragment()` 没有参数，返回一个**文档片段节点**。它不显示在页面上，只在创建节点时临时用一下；它也是 DOM 节点，同样有 `append` 等方法。
 
-## 7.9 元素样式
+## 7.9 小案例：列表增删与穿梭框
 
-### 7.9.1 类样式：className 与 classList
+> 这两个案例的 HTML 和 CSS 都很简单，这里只给出关键结构；所有 JS 都是浏览器代码，把"完整代码"保存为 HTML 文件即可运行。案例把前面学过的获取元素、创建元素、事件、`dataset` 和文档片段全部用了一遍。
+
+### 7.9.1 列表项的渲染与删除
+
+页面上有一个 `ul` 列表，和一个准备好的数组。要求：把数组内容渲染成列表项，每一项后面带一个删除按钮，点击后删除该项。
+
+思路：先用 `forEach` 循环数组，每拿到一项，就把它做成 `li` 加到 `ul` 里。但先思考一个问题：**"添加一个列表项"这个操作，是不是只有循环渲染数组时才需要？** 不是。页面上还有一个"添加"按钮，输入内容点击添加时也要加一项。所以**把添加操作单独抽成函数** `addItem(text)`（需要传一个文本进来），循环里每项调用一次，添加按钮也调用它。这个函数只需要考虑一件事：怎么把一段文本做成 `li` 加进列表。
+
+```js
+const list = document.getElementById('list');
+
+/** 添加一个列表项 */
+function addItem(text) {
+  const li = document.createElement('li');
+  li.innerText = text;
+
+  const btn = document.createElement('button');
+  btn.innerText = '删除';
+  btn.className = 'deleteBtn';   // class 是关键字，属性名要写 className
+  btn.onclick = function () {
+    li.remove();                 // 删的就是它所在的 li，闭包里直接拿到
+  };
+
+  li.append(btn);                // 按钮放进 li
+  list.append(li);               // li 放进列表
+}
+
+const items = ['苹果', '香蕉', '橙子'];
+items.forEach(function (item) {
+  addItem(item);
+});
+```
+
+几个要点：
+
+- 要加到列表里，先要拿到 `ul` 对象，它有 id，用 `getElementById` 获取并赋给 `list`。这也是 `script` 要写在 `body` **最后**的原因：确保页面元素在 JS 执行之前都加载完成了；写在前面，元素还没加载就去获取，获取到的就是 `null`。
+- 删除按钮有专门的样式 `deleteBtn`，创建元素时要把类名加上。`class` 与关键字冲突，所以用 `className`（见 7.7.2）。
+- 点击删除要删的是它所在的 `li`，而 `li` 就在上面刚创建，所以直接 `li.remove()` 即可（见 7.8.6）。
+- 最后顺序是：先把按钮 `append` 进 `li`，再把 `li` `append` 进 `list`。保存刷新，数组项都渲染出来了，点删除也能正常删掉。
+
+### 7.9.2 清空列表与添加项目
+
+**清空**比较简单：要清空列表，先要有列表对象。`list` 前面已经获取过了，既然多处要用，就放在函数外面。再获取清空按钮 `clearBtn` 并注册点击事件，把列表内容改成空字符串即可（列表里是 HTML 元素，所以用 `innerHTML`）：
+
+```js
+const clearBtn = document.getElementById('clearBtn');
+clearBtn.onclick = function () {
+  list.innerHTML = '';
+};
+```
+
+**添加**：先获取添加按钮 `addBtn`（id 为 `addBtn`）并注册点击事件。点击时读取输入框（id 为 `itemInput`）的内容，**有内容才添加**，添加完把输入框清空。输入框对象一开始是写在点击事件函数里面、每次点击都重新获取的，后面再优化成下面这样，只获取一次：
+
+```js
+const addBtn = document.getElementById('addBtn');
+const itemInput = document.getElementById('itemInput'); // 输入框对象只获取一次，放在事件外
+addBtn.onclick = function () {
+  const text = itemInput.value.trim(); // trim 去掉两端空格，防止用户手误输入空白
+  if (text === '') {
+    return;                            // 空内容不添加，直接结束
+  }
+  addItem(text);
+  itemInput.value = '';                // 添加完清空输入框
+};
+```
+
+> [!tip] 技巧
+> 输入框对象不需要每次点击都重新获取：把它放在事件函数外面，点击时只读取它的 `value`（值会变，对象不会变），效率更高一些。
+
+**完整代码**：
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>列表增删</title>
+  <style>
+    li { margin: 6px 0; }
+    .deleteBtn { margin-left: 10px; color: #fff; background: #e55; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <input id="itemInput" type="text" placeholder="输入内容">
+  <button id="addBtn">添加</button>
+  <button id="clearBtn">清空</button>
+  <ul id="list"></ul>
+
+  <!-- script 放在 body 最后，确保上面的元素都已经加载 -->
+  <script>
+    const list = document.getElementById('list');
+    const clearBtn = document.getElementById('clearBtn');
+    const addBtn = document.getElementById('addBtn');
+    const itemInput = document.getElementById('itemInput');
+
+    /** 添加一个列表项 */
+    function addItem(text) {
+      const li = document.createElement('li');
+      li.innerText = text;
+
+      const btn = document.createElement('button');
+      btn.innerText = '删除';
+      btn.className = 'deleteBtn';
+      btn.onclick = function () {
+        li.remove();
+      };
+
+      li.append(btn);
+      list.append(li);
+    }
+
+    // 初始数据渲染到页面
+    ['苹果', '香蕉', '橙子'].forEach(function (item) {
+      addItem(item);
+    });
+
+    // 清空
+    clearBtn.onclick = function () {
+      list.innerHTML = '';
+    };
+
+    // 添加
+    addBtn.onclick = function () {
+      const text = itemInput.value.trim();
+      if (text === '') return;
+      addItem(text);
+      itemInput.value = '';
+    };
+  </script>
+</body>
+</html>
+```
+
+### 7.9.3 穿梭框：moveItems(from, to)
+
+穿梭框由左右两个 `select` 列表（加了 `multiple`，可以多选）和中间 4 个按钮组成：把选中的移到另一边、把全部移到另一边，两个方向，共 4 个按钮。
+
+最直观的写法是先通过 id（`toRight`、`toLeft`、`allToRight`、`allToLeft`）获取 4 个按钮，分别注册点击事件。但这 4 个按钮点击后做的事情是一样的——**移动选项**，只是移动的内容和方向不同。所以把"移动"单独写成一个函数 `moveItems`，不要写四遍。它至少需要两个参数：从哪个列表移出（`fromList`），移到哪个列表（`toList`）。
+
+先实现最简单的一步：把 `fromList` 里的**所有**子元素移到 `toList`，所以要循环 `fromList`，把每一项 `toList.append(item)`（`fromList` 可能是伪数组，所以循环前先转成真数组；参数既可以传列表元素的 `children`，也可以传一个数组）。下面的写法已经用文档片段优化过：一开始是直接 `toList.append(item)`，后来改成每项先加到片段 `f` 里，循环完再一次性加进 `toList`，避免每循环一次就改一次页面结构：
+
+```js
+/**
+ * 移动列表项
+ * @param {ArrayLike} fromList 要移出的选项（可能是伪数组）
+ * @param {HTMLElement} toList 移入的列表
+ */
+function moveItems(fromList, toList) {
+  const f = document.createDocumentFragment(); // 文档片段：避免每次循环都改一次页面结构
+  Array.from(fromList).forEach(function (item) {
+    item.selected = false;   // 移动之后没必要保持选中状态
+    f.append(item);
+  });
+  toList.append(f);
+}
+```
+
+- `fromList` 可能是**伪数组**，循环前先用 `Array.from` 转成真数组再 `forEach`。
+- 移动后选中状态没必要保持，把每项的 `selected` 改成 `false`。这是测试"移动全部"之后发现的小细节：不改的话，移过去的选项还保持着选中。
+- 用文档片段（见 7.8.7）先把元素都放进去，最后一次性加到 `toList`。
+
+> [!note] 补充
+> 这里转真数组还有一个更实际的原因：`children` 是**实时集合**（见 7.4.4）。循环中每把一个元素移走，集合就少一项，直接按下标遍历会漏掉元素。转成真数组相当于先拍了一张"快照"，再逐个处理就安全了。
+
+然后分别给 4 个按钮注册事件，目标就是得到 `fromList` 和 `toList`。`toList` 好办：向右移就是右边的 `list2`，向左移就是左边的 `list1`，所以两个列表先在前面获取好。"移动全部"的 `fromList` 也好办，就是列表里所有的子元素，保存后"移动全部"就实现了：
+
+```js
+const list1 = document.getElementById('list1');
+const list2 = document.getElementById('list2');
+// 移动全部：fromList 就是列表的全部子元素；toList 向右就是 list2，向左就是 list1
+document.getElementById('allToRight').onclick = function () {
+  moveItems(list1.children, list2);
+};
+document.getElementById('allToLeft').onclick = function () {
+  moveItems(list2.children, list1);
+};
+```
+
+### 7.9.4 移动选中项：selectedOptions
+
+"移动选中"的 `fromList` 是**选中的那些选项**。你可以先想想怎么获取。
+
+**第一种方式**：循环所有 `option`（`list1.children` 是伪数组，先转成真数组），挑出 `selected` 为 `true` 的，`push` 到一个事先定义好的空数组里：
+
+```js
+document.getElementById('toRight').onclick = function () {
+  const selected = [];
+  Array.from(list1.children).forEach(function (item) {
+    if (item.selected) {
+      selected.push(item);
+    }
+  });
+  moveItems(selected, list2);   // 第一个参数传数组，选中的选项被移走
+};
+```
+
+测试一下选中一个、选中两个都能正常移动，说明逻辑没问题；"向左移"同理，只是改成获取 `list2`。但**获取下拉列表的选中项居然要用这么原始的方法，肯定不合理**。`select` 对象有专门的属性：
+
+- `select.selectedOptions`：所有被选中的选项；
+- `select.options`：所有选项（效果与 `children` 一样）。
+
+```js
+console.log(list1.selectedOptions); // 选中的选项
+console.log(list1.options);         // 全部选项
+```
+
+循环、数组统统可以不要了。因此 `moveItems` 的第一个参数可以直接传"要移动的选项集合"：
+
+```js
+document.getElementById('toRight').onclick = function () {
+  moveItems(list1.selectedOptions, list2);
+};
+document.getElementById('toLeft').onclick = function () {
+  moveItems(list2.selectedOptions, list1);
+};
+// 移动全部时传 options
+document.getElementById('allToRight').onclick = function () {
+  moveItems(list1.options, list2);
+};
+document.getElementById('allToLeft').onclick = function () {
+  moveItems(list2.options, list1);
+};
+```
+
+> [!note] 补充
+> `selectedOptions` 和 `options` 返回的都是 `HTMLCollection`（伪数组、**实时集合**）：选项被移走，集合马上跟着变化，这正是 `moveItems` 里必须先 `Array.from` 转成真数组的原因，否则循环到一半集合就缩水了。
+
+### 7.9.5 统一注册事件：data-from / data-to
+
+现在每个按钮的事件函数结构都一样，都是在调用 `moveItems`。能不能不写 4 个函数？可以：**获取所有按钮，循环统一注册**。
+
+按钮都放在一个有 `buttons` 类的父元素下，用 `querySelectorAll` 通过父元素获取其中的 `button`，就用不上按钮的 id 了（前面的 4 个函数和按钮对象都可以删掉）：
+
+```js
+const buttons = document.querySelectorAll('.buttons button');
+buttons.forEach(function (btn) {
+  btn.onclick = function () {
+    // 这里需要 from 和 to，但每个按钮不一样，怎么得到？
+  };
+});
+```
+
+> [!note] 补充
+> `querySelectorAll` 返回的 `NodeList` 是伪数组，但现代浏览器里它自带 `forEach`（这是 DOM 标准给 `NodeList` 加的，不是数组的方法），所以**不需要先转成真数组**。
+
+之前每个按钮单独定义，我们自然知道它的 `from` 和 `to`；现在统一定义，每个按钮的 `from`、`to` 不同，怎么区分？用学过的**自定义属性**：把 `from` 和 `to` 写到每个按钮的 `data-*` 属性里，属性值写对应列表的 id：
+
+```html
+<div class="buttons">
+  <button data-from="list1" data-to="list2">&gt;</button>
+  <button data-from="list2" data-to="list1">&lt;</button>
+  <button data-from="list1" data-to="list2" class="all">&gt;&gt;</button>
+  <button data-from="list2" data-to="list1" class="all">&lt;&lt;</button>
+</div>
+```
+
+事件函数里按按钮的 `dataset` 找到两个列表。例如点第一个按钮，`dataset.from` 是 `'list1'`，用它做 id 就找到了左边的列表：
+
+```js
+const fromList = document.getElementById(btn.dataset.from);
+const toList = document.getElementById(btn.dataset.to);
+```
+
+但这样传给 `moveItems` 的，不管点哪个按钮都是**整个 `select` 元素**，所以还要区分"移动选中"和"移动全部"。给 `moveItems` 加第三个参数 `moveAll`，函数内部判断：
+
+```js
+function moveItems(fromList, toList, moveAll) {
+  // 移动全部用 options，否则用 selectedOptions
+  const list = moveAll ? fromList.options : fromList.selectedOptions;
+  const f = document.createDocumentFragment();
+  Array.from(list).forEach(function (item) {
+    item.selected = false;
+    f.append(item);
+  });
+  toList.append(f);
+}
+```
+
+调用时第三个参数怎么得到？给两个"移动全部"的按钮加一个类名 `all`，判断按钮的类名里有没有 `all`。事件函数由按钮触发，所以 `this` 就是按钮。
+
+**不推荐的写法**：`this.className.includes('all')`。`className` 是字符串，别的类名里也可能刚好包含 `all`（如 `small`），会被误判。
+
+**推荐的写法**：`classList.contains`。`classList` 也是伪数组，写在 `class` 里的类名都在里面。可以在控制台试一下：`document.querySelector('.buttons').lastElementChild.classList.contains('all')` 得到 `true`，传一个不存在的类名得到 `false`（`classList` 还能添加、删除类名，后面讲元素样式时再详细说，见 7.10.1）：
+
+```js
+btn.onclick = function () {
+  moveItems(fromList, toList, this.classList.contains('all'));
+};
+```
+
+相比之前"每个按钮单独注册"，现在的代码简洁很多。当然之前的写法可能更容易理解，只是重复逻辑多。
+
+### 7.9.6 穿梭框完整代码
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>穿梭框</title>
+  <style>
+    .box { display: flex; align-items: center; }
+    select { width: 120px; height: 160px; }
+    .buttons { display: flex; flex-direction: column; margin: 0 10px; }
+    .buttons button { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <select id="list1" multiple>
+      <option>张三</option>
+      <option>李四</option>
+      <option>王五</option>
+      <option>赵六</option>
+    </select>
+    <div class="buttons">
+      <!-- 用 data-from / data-to 记录方向（值是列表 id），类名 all 表示移动全部 -->
+      <button data-from="list1" data-to="list2">&gt;</button>
+      <button data-from="list2" data-to="list1">&lt;</button>
+      <button data-from="list1" data-to="list2" class="all">&gt;&gt;</button>
+      <button data-from="list2" data-to="list1" class="all">&lt;&lt;</button>
+    </div>
+    <select id="list2" multiple></select>
+  </div>
+
+  <script>
+    /**
+     * 移动列表项
+     * @param {HTMLSelectElement} fromList 移出的列表
+     * @param {HTMLSelectElement} toList 移入的列表
+     * @param {boolean} moveAll true 移动全部，false 只移动选中项
+     */
+    function moveItems(fromList, toList, moveAll) {
+      const list = moveAll ? fromList.options : fromList.selectedOptions;
+      const f = document.createDocumentFragment(); // 文档片段：只改变一次页面结构
+      // 实时集合会随移动而变化，先转成真数组
+      Array.from(list).forEach(function (item) {
+        item.selected = false; // 移动后取消选中
+        f.append(item);
+      });
+      toList.append(f);
+    }
+
+    // 所有按钮统一注册事件
+    document.querySelectorAll('.buttons button').forEach(function (btn) {
+      btn.onclick = function () {
+        const fromList = document.getElementById(this.dataset.from);
+        const toList = document.getElementById(this.dataset.to);
+        moveItems(fromList, toList, this.classList.contains('all'));
+      };
+    });
+  </script>
+</body>
+</html>
+```
+
+## 7.10 元素样式
+
+### 7.10.1 类样式：className 与 classList
 
 类名改了，只要 CSS 里写了对应样式，元素样式就变了——这是最常用的做法。但用字符串操作 `className` 很麻烦：要判断有没有某个类、还要注意别多出空格。
 
@@ -1131,7 +1489,7 @@ HTML5 建议自定义属性统一加 `data-` 前缀。好处是**好阅读**—�
 > [!warning] 注意
 > 判断类名不要用 `className.includes('all')`：元素若有类名 `ball`，同样包含 `all`，会被误判。用 `classList.contains('all')`。
 
-### 7.9.2 读取样式：style 与 getComputedStyle
+### 7.10.2 读取样式：style 与 getComputedStyle
 
 ### 方式一：元素.style（行内样式）
 
@@ -1177,7 +1535,7 @@ HTML5 建议自定义属性统一加 `data-` 前缀。好处是**好阅读**—�
 > [!warning] 注意
 > `getComputedStyle` 返回的值都是**带单位的字符串**（颜色统一为 `rgb()` 形式），参与计算前先用 `parseFloat` 转成数字；它返回的对象是**只读**的，不能用来设置样式。
 
-### 7.9.3 设置样式
+### 7.10.3 设置样式
 
 `元素.style.样式名 = 值`，设置的也是**行内样式**，而且**只能设置行内样式**：
 
@@ -1211,11 +1569,248 @@ HTML5 建议自定义属性统一加 `data-` 前缀。好处是**好阅读**—�
 > 给 `style` 赋**非法值**（如 `d.style.width = '100'` 不带单位）不会报错，而是被浏览器**静默忽略**——样式不生效时先检查单位。
 > 批量设置可以用 `d.style.cssText = '...'`，或 `Object.assign(d.style, { width: '100px', height: '100px' })`。
 
-## 7.10 拼图游戏
+## 7.11 扑克牌
+
+> 本节是浏览器代码，用到上一节的 `classList`、文档片段、`dataset` 和 `style`。页面里只有两个按钮（排序、洗牌）和一个容器；样式也很简单：容器样式、牌的样式（`card`）、鼠标变手型、选中样式（`check`，选中的牌往上抬一点）。容器相对定位，牌绝对定位，完整版本在 7.11.5。
+
+### 7.11.1 需求分析与准备
+
+先准备好容器，以及三个数组：
+
+```js
+const container = document.getElementById('container');
+const suits = ['♥', '♠', '♦', '♣']; // 四种花色：红桃、黑桃、方片、梅花
+const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']; // 点数，A 最小，K 最大
+const cards = [];                     // 存放所有扑克牌（DOM 对象）
+```
+
+要做的事情：创建 52 张牌、排序、洗牌，另外还有选中和取消选中。思考一个问题：**生成牌的时候，每张牌的位置要计算；排序和洗牌之后，牌的位置要变，又要重新计算。**三个功能都要计算牌的位置，所以把它**单独抽成一个函数** `updatePosition`。
+
+另外，选中牌之后，点击容器空白处要能取消所有选中，所以容器也要单独注册一个点击事件。
+
+总共这么几个功能：
+
+1. `createCards`：创建 52 张牌；
+2. `updatePosition`：计算并更新所有牌的位置；
+3. 容器的点击事件：取消所有选中；
+4. 排序、洗牌。
+
+### 7.11.2 创建 52 张牌
+
+循环花色和点数，把它们两两拼起来就行了：
+
+```js
+function createCards() {
+  const fragment = document.createDocumentFragment(); // 避免频繁改变页面结构
+  suits.forEach(function (suit) {
+    ranks.forEach(function (rank) {
+      const card = document.createElement('div');
+      card.classList.add('card');            // 样式里已经为 card 类设置好了外观
+      card.innerText = rank + suit;          // 点数拼接花色
+      card.dataset.rank = rank;              // 点数单独存一份，排序时要用
+      if (['♥', '♦'].includes(suit)) {
+        card.style.color = 'red';            // 红桃和方片是红色
+      }
+      card.onclick = function () {
+        this.classList.toggle('check');      // 选中就取消，没选中就选中
+      };
+      cards.push(card);                      // 之后还要操作它们，先放进数组
+      fragment.append(card);
+    });
+  });
+  updatePosition();                          // 计算位置
+  container.append(fragment);
+}
+```
+
+几个要点：
+
+- 选中样式叫 `check`。`classList.toggle('check')` 有这个类就移除，没有就添加，一句话就实现了"选中、取消"切换（最直观的写法是 `if` 判断有没有这个类再分别 `add` / `remove`，`toggle` 把它合成了一步）。
+- 红桃和方片要设置成红色：判断 `['♥', '♦']` 是否包含当前花色，是就把 `color` 改成 `red`。
+- 牌之后还要继续操作（排序、洗牌），所以创建时顺手放进 `cards` 数组；为了避免频繁改变页面结构，在函数开头定义文档片段 `fragment`，牌先加进片段，最后一次性加到容器。
+- 为什么要 `card.dataset.rank = rank`？因为点数在 `innerText` 里和花色拼在了一起，想单独拿点数很麻烦，不如写成自定义属性（见 7.7.4）。这一行是写排序时才回头补上的。
+
+### 7.11.3 更新位置、取消选中与阻止事件冒泡
+
+**更新位置**：每张牌向后偏移一段距离。`forEach` 的回调有第二个参数 `index`，表示当前元素的下标。样式里牌都是**绝对定位**，所以只需要设置 `left`：下标为 0 的牌 `left` 为 0，下标为 1 的 `left` 为 15（间距），依次排开。
+
+```js
+const GAP = 15; // 牌与牌之间的间距
+function updatePosition() {
+  cards.forEach(function (card, index) {
+    card.style.left = index * GAP + 'px'; // 别忘了单位
+  });
+}
+```
+
+在 `createCards` 里调用一下（放在把片段加进容器之前或之后都行，位置只是样式），所有牌就出来了，都可以选中也可以取消。
+
+**点击空白处取消选中**：给容器注册点击事件，找到所有选中的牌，把 `check` 类移除：
+
+```js
+container.onclick = function () {
+  document.querySelectorAll('.card.check').forEach(function (card) {
+    card.classList.remove('check');
+  });
+};
+```
+
+写完这里会发现一个问题：**一张牌都无法选中了**。排查办法是在两个事件函数里分别打印：牌的点击事件里打印 `this.classList`，发现 `check` 确实加上了；取消选中的函数里打印一句"取消"，发现**点击牌的时候它也被打印了**。原因是：**点击牌触发牌自己的点击事件之后，这个事件还会往上传递给它的父元素**（容器），导致容器的点击事件也被触发，刚加上的 `check` 又被移除了。这与前面讲的抛出错误很像——不处理的话，就一层一层往上抛。
+
+既然牌的点击事件已经处理了，就没必要再往父元素传递。事件函数有一个**事件对象参数**（通常写作 `e`），调用 `e.stopPropagation()` 就能**阻止事件冒泡**。"冒泡"就像气泡从水底升到水面：事件从最内层的元素一层层往上传递。
+
+```js
+card.onclick = function (e) {
+  e.stopPropagation();               // 阻止事件冒泡，不要传给容器
+  this.classList.toggle('check');
+};
+```
+
+现在选中、取消都正常了。
+
+> [!note] 补充
+> 事件冒泡和事件对象会在下一章（事件机制）里系统讲解，这里先知道 `e.stopPropagation()` 可以阻止事件往父元素传递即可。
+
+### 7.11.4 排序与洗牌
+
+`cards` 数组已经有了，**排序就是给数组排序**。找到排序按钮（id 为 `sort`）注册点击事件，调用数组的 `sort`。排序的逻辑：花色不考虑，**只按点数排**。
+
+比较函数接收两张牌 `a`、`b`，正常来说返回 `a.dataset.rank - b.dataset.rank` 即可（大于 0 表示 `a` 大，小于 0 表示 `a` 小，等于 0 相等）。但点数有数字也有字母，**字符串不能直接相减**。不过 `ranks` 数组本身就是从 A 到 K 按顺序排的，所以**比较它们在 `ranks` 里的下标**即可：
+
+```js
+document.getElementById('sort').onclick = function () {
+  cards.sort(function (a, b) {
+    return ranks.indexOf(a.dataset.rank) - ranks.indexOf(b.dataset.rank);
+  });
+  updatePosition(); // 排序只改变了数组里的顺序，页面上要变化，就要重新计算位置
+};
+```
+
+点击排序，顺序没问题（A 最小、K 最大），但牌叠在一起时有点小问题：层叠关系不对。所以更新位置时顺便设置一下 `zIndex`，**下标越大越在上面**（最后一张最大、在最上面）：
+
+```js
+function updatePosition() {
+  cards.forEach(function (card, index) {
+    card.style.left = index * GAP + 'px';
+    card.style.zIndex = index; // 后面的牌盖住前面的牌
+  });
+}
+```
+
+**洗牌**和排序几乎一样（代码直接复制过来，按钮换成 `shuffle`），只是比较函数不再比较：`sort` 的比较函数返回的是负数、正数或 0，如果**随机**返回这三类值，就相当于随机排序，也就达到了洗牌的效果。`Math.random()` 返回 0~1 的随机小数，减去 0.5 就得到随机的正数、负数（或极小概率的 0），也不需要参数了：
+
+```js
+document.getElementById('shuffle').onclick = function () {
+  cards.sort(function () {
+    return Math.random() - 0.5; // 随机返回正数、负数或 0，不需要参数
+  });
+  updatePosition();
+};
+```
+
+先排序、再洗牌，每次洗出来都不一样。
+
+> [!warning] 注意
+> `sort(() => Math.random() - 0.5)` 写起来最短，但打乱得**并不均匀**（各种排列出现的概率不同），做扑克牌这种演示足够，要求公平时请用 Fisher-Yates 算法（7.12.5 拼图游戏里就是这样洗位置的）。
+
+### 7.11.5 完整代码
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>扑克牌</title>
+  <style>
+    #container { position: relative; height: 160px; margin: 40px 20px; }
+    .card {
+      position: absolute; top: 20px;      /* 绝对定位，left 由 JS 计算 */
+      width: 60px; height: 90px; line-height: 90px;
+      border: 1px solid #333; border-radius: 6px; background: #fff;
+      text-align: center; font-size: 20px; cursor: pointer;
+      user-select: none; transition: 0.3s;
+    }
+    .card.check { top: 0; background: #ffe58f; } /* 选中的牌往上抬 */
+  </style>
+</head>
+<body>
+  <button id="sort">排序</button>
+  <button id="shuffle">洗牌</button>
+  <div id="container"></div>
+
+  <script>
+    const container = document.getElementById('container');
+    const suits = ['♥', '♠', '♦', '♣'];
+    const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+    const cards = [];
+    const GAP = 15;
+
+    /** 创建 52 张牌 */
+    function createCards() {
+      const fragment = document.createDocumentFragment();
+      suits.forEach(function (suit) {
+        ranks.forEach(function (rank) {
+          const card = document.createElement('div');
+          card.classList.add('card');
+          card.innerText = rank + suit;
+          card.dataset.rank = rank;
+          if (['♥', '♦'].includes(suit)) {
+            card.style.color = 'red';
+          }
+          card.onclick = function (e) {
+            e.stopPropagation(); // 阻止冒泡，否则容器的点击事件会立刻取消选中
+            this.classList.toggle('check');
+          };
+          cards.push(card);
+          fragment.append(card);
+        });
+      });
+      updatePosition();
+      container.append(fragment);
+    }
+
+    /** 根据数组顺序更新所有牌的位置，生成、排序、洗牌共用 */
+    function updatePosition() {
+      cards.forEach(function (card, index) {
+        card.style.left = index * GAP + 'px';
+        card.style.zIndex = index;
+      });
+    }
+
+    // 点击容器空白处：取消所有选中
+    container.onclick = function () {
+      document.querySelectorAll('.card.check').forEach(function (card) {
+        card.classList.remove('check');
+      });
+    };
+
+    // 排序：按点数在 ranks 里的下标比较
+    document.getElementById('sort').onclick = function () {
+      cards.sort(function (a, b) {
+        return ranks.indexOf(a.dataset.rank) - ranks.indexOf(b.dataset.rank);
+      });
+      updatePosition();
+    };
+
+    // 洗牌：比较函数随机返回正负数
+    document.getElementById('shuffle').onclick = function () {
+      cards.sort(function () {
+        return Math.random() - 0.5;
+      });
+      updatePosition();
+    };
+
+    createCards();
+  </script>
+</body>
+</html>
+```
+
+## 7.12 拼图游戏
 
 > 本节代码是浏览器代码，把完整版本保存为 HTML 文件、同目录准备一张图片即可运行（本章末尾有完整版本）。
 
-### 7.10.1 一张图片，九个元素
+### 7.12.1 一张图片，九个元素
 
 拼图看起来是 9 张图片在区域里移动，其实是 **1 张图片、9 个元素**：每个元素设置同一张背景图，各自通过**背景图位置**只显示图片的一小块。
 
@@ -1237,7 +1832,7 @@ const config = {
 > [!warning] 注意
 > 若把 JS 单独存成 `scripts/index.js` 再引入页面，JS 里写的图片路径**相对的是页面文件，而不是 JS 文件**——JS 最终是作为脚本导入到页面、由浏览器在页面中运行的。
 
-### 7.10.2 用构造函数组织代码
+### 7.12.2 用构造函数组织代码
 
 有了配置就能算出小方块的宽 = 宽度 ÷ 列数。但**在对象字面量里写 `this.width`，`this` 指向的是全局对象**，不是这个对象，所以改成写一个**构造函数** `Game`，在构造函数里做计算，游戏用到的方法也都挂上去，方便管理：
 
@@ -1258,7 +1853,7 @@ const game = new Game({
 });
 ```
 
-### 7.10.3 初始化：三步走
+### 7.12.3 初始化：三步走
 
 写一个 `init`，尺寸一变就重新调用一次。它分三步，每步一个函数（全写在一起不好读）：
 
@@ -1293,7 +1888,7 @@ this.initGameDom = function () {
 
 构造函数的最后直接调用 `this.init()`。
 
-### 7.10.4 小方块 Block：当前位置与目标位置
+### 7.12.4 小方块 Block：当前位置与目标位置
 
 每个小方块的位置、背景图都不同，由**行号和列号**决定，所以循环要像九九乘法表那样**先循环行、再循环列**。由"行号 0 列号 1 的小方块 `left` 是一个方块宽"可推出：**`left` = 列号 × 方块宽，`top` = 行号 × 方块高**。
 
@@ -1357,7 +1952,7 @@ this.initBlocks = function () {
 };
 ```
 
-### 7.10.5 洗牌：洗的是位置
+### 7.12.5 洗牌：洗的是位置
 
 先把"交换两个方块的位置"抽象出来，因为洗牌和移动都要用：
 
@@ -1416,7 +2011,7 @@ this.shuffle = function () {
     const index = Math.floor(Math.random() * (this.blocks.length - 1 - i)) + i;
     this.swap(block, this.blocks[index]);
   }.bind(this));
-  // 逆序数为奇数则无解，交换最后两个可见方块（见 7.10.7）
+  // 逆序数为奇数则无解，交换最后两个可见方块（见 7.12.7）
   if (this.isOddInversions()) {
     this.swap(this.blocks[this.blockCount - 3], this.blocks[this.blockCount - 2]);
   }
@@ -1426,7 +2021,7 @@ this.shuffle = function () {
 > [!note] 补充
 > `i` 会一直循环到 8（数组有 9 个元素）。`i` 为 0~7 时随机数最大只到 7，不会动最后一块；`i` 为 8 时 `Math.random() * 0` 恒为 0，结果是 8，自己和自己交换。所以不影响逻辑。也可以不用 `forEach`，改用 `for (let i = 0; i < 8; i++)` 循环 0~7。
 
-### 7.10.6 相邻判断与游戏结束
+### 7.12.6 相邻判断与游戏结束
 
 点击方块时，先判断它与空白块是否**相邻**，相邻才交换：
 
@@ -1499,7 +2094,7 @@ this.over = function () {
 > [!note] 补充
 > 这里可以直接用 `===` 比较位置，因为位置值只是在方块之间**交换**，没有经过新的计算，同一个位置的值完全相同。
 
-### 7.10.7 可解性：逆序数与无解修正
+### 7.12.7 可解性：逆序数与无解修正
 
 玩到后面会发现，有时**最后两块是反的**，怎么都还原不了——这是洗牌造成的**无解局面**。拼图本质上是**数字华容道**（8-puzzle）。
 
@@ -1563,7 +2158,7 @@ if (this.isOddInversions()) {
 }
 ```
 
-### 7.10.8 完整代码
+### 7.12.8 完整代码
 
 把下面这份保存为 `index.html`，在同目录的 `images` 文件夹里放一张图片 `1.jpg`（最好是正方形；不是正方形时按比例改 `width`、`height`）：
 
@@ -1780,7 +2375,9 @@ if (this.isOddInversions()) {
 - 内容：`innerHTML`（HTML 文本）、`innerText`（可见文本）、`textContent`（全部文本）。用 `innerHTML` 插入用户输入有 XSS 风险。
 - 属性：标准属性直接点，有默认值；布尔属性取 `true` / `false`；`select`、`textarea` 可用 `value`；`class → className`、`for → htmlFor`。`getAttribute` 系列只应适用于自定义属性；**自定义属性统一用 `data-*` + `dataset`**（值是字符串，连字符转小驼峰）。
 - 增删改：`createElement` 创建的元素只在内存中；`appendChild`（一个节点）/ `append`（多个、可字符串）加到末尾并**移动**；`cloneNode(true)` 深拷贝；`insertBefore(新, 参照)` 传 `null` 即插到末尾；`replaceChild` / `replaceChildren` / `replaceWith`；`remove` / `removeChild`（删除后对象仍可在内存中使用并加回）；批量添加用 `DocumentFragment`，只改变一次页面结构。
+- 列表增删与穿梭框：把重复操作抽成函数（`addItem(text)`、`moveItems(from, to, moveAll)`）；`script` 放 `body` 最后；`className` 加类、`li.remove()` 删除、`innerHTML = ''` 清空、`value.trim()` 判空（输入框对象放在事件外只获取一次）；`Array.from` 把实时集合转成真数组再循环移动，文档片段批量添加，移动后 `selected = false`；`select.selectedOptions` / `options` 取选中项/全部选项；多个按钮用 `data-from` / `data-to` 加 `dataset` 统一注册事件（`querySelectorAll` 返回的 `NodeList` 可直接 `forEach`），用 `classList.contains` 区分移动全部与移动选中。
 - 样式：`classList` 的 `add` / `remove` / `contains` / `toggle` 远比操作 `className` 字符串可靠；`style` 只能读写**行内样式**（短横线属性用中括号或小驼峰）；计算样式用 `getComputedStyle(el[, 伪元素])`，值是带单位的只读字符串。
+- 扑克牌：花色数组 × 点数数组生成 52 张牌，`data-rank` 保存点数，`classList.toggle` 切换选中；把计算位置抽成 `updatePosition`（`left = index × 间距`，`zIndex = index`），生成、排序、洗牌共用；排序比较点数在 `ranks` 中的 `indexOf`；点击牌需要 `e.stopPropagation()` 阻止冒泡，否则容器的取消选中会立刻触发；`sort(() => Math.random() - 0.5)` 能洗牌但不均匀。
 - 拼图游戏：一张背景图 + 多个元素，背景位置由**目标位置**决定（`-targetLeft -targetTop`），绝对定位的 `left` / `top` 由**当前位置**决定；洗牌真正洗的是位置（`left`、`top` 一起换），用 Fisher-Yates，且不含空白块；回调函数与事件函数中的 `this` 需要 `bind` / `that` / 箭头函数；相邻判断要用取整后的小数比较；空白块固定在右下角时，**逆序数为偶数**才有解，奇数就交换最后两个方块。
 
 ## 练习
@@ -1821,6 +2418,8 @@ if (this.isOddInversions()) {
    8 7 0
    ```
    （0 为空白）的逆序数，判断它是否有解。
+9. 穿梭框里 4 个按钮统一注册事件，每个按钮怎么知道从哪个列表移到哪个列表？怎么区分"移动全部"和"移动选中"？为什么 `moveItems` 里循环前要先 `Array.from`？
+10. 扑克牌案例中，如果去掉牌点击事件里的 `e.stopPropagation()`，会出现什么现象？为什么？
 
 <details><summary>参考答案</summary>
 
@@ -1876,5 +2475,9 @@ console.log(list.textContent);
 7. `style` 只能读写**行内样式**，宽度写在 CSS 里时读不到，所以是空字符串。用 `parseFloat(getComputedStyle(box).width)` 获取计算后的宽度并转成数字。
 
 8. 去掉空白后排成一列：`2 1 3 4 5 6 8 7`。逆序对是 `(2,1)` 和 `(8,7)`，共 **2** 个，是偶数，**有解**。
+
+9. 给每个按钮加自定义属性 `data-from`、`data-to`，值是两个列表的 id，事件函数里用 `document.getElementById(this.dataset.from)` 和 `this.dataset.to` 找到列表。给两个"移动全部"的按钮加类名 `all`，用 `this.classList.contains('all')` 判断后作为 `moveAll` 参数传入；`moveAll` 为 `true` 取 `fromList.options`，否则取 `fromList.selectedOptions`。不用 `className.includes('all')`，因为别的类名里也可能包含 `all`，会被误判。循环前先 `Array.from`，是因为 `options`、`selectedOptions` 是实时集合，选项被移走后集合会立刻缩小，直接遍历会漏掉元素；转成真数组就不受影响。
+
+10. 牌无法被选中。点击牌时，牌自己的点击事件先给它加上 `check`，但事件会**冒泡**到父元素容器，触发容器的点击事件，把所有 `check` 又移除了。所以牌的事件函数里要用 `e.stopPropagation()` 阻止冒泡。
 
 </details>
