@@ -88,7 +88,7 @@ export const musicConfig: MusicConfig = {
 	// Drop your own files into public/music/ and list them here.
 	// With `tracks` empty the player still shows in the navbar, but its panel
 	// only explains how to add music — nothing is shipped, nothing plays.
-	muteByDefault: true,
+	muteByDefault: false,
 	tracks: [
 		{
 			name: "キミの記憶",

@@ -85,7 +85,7 @@ ffmpeg -i "27 キミの記憶 -Reload Instrumental-.wav" \
 export const musicConfig: MusicConfig = {
 	enable: true,
 	name: "Blog BGM",
-	muteByDefault: true,
+	muteByDefault: false,
 	tracks: [
 		{
 			name: "キミの記憶",
@@ -242,4 +242,4 @@ export type MusicConfig = {
 1. 浅色模式下 `.music-bridge::after` 的小三角边框使用 `--hairline-strong`，在白色面板上较为明显（深色下几乎不可见）。
 2. 浅色面板底色与蓝色油画背景对比度偏高，略显"贴纸感"。
 
-另：`musicConfig.muteByDefault` 目前为 `true`（进站不自动播放，需手动点击）。改为 `false` 可进站即播。
+2026-12-04 更新：默认音量为 10%，打开页面后暂停在 0:00，点击播放后开始播放。`musicConfig.muteByDefault` 目前为 `false`；该配置仅控制静音，不再触发自动播放。

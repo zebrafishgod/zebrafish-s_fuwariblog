@@ -79,7 +79,7 @@ export type MusicConfig = {
 	name: string;
 	/** Cover art, relative to /public. Falls back to the site avatar when empty. */
 	cover?: string;
-	/** Start muted so autoplay-on-load is never blocked by the browser. */
+	/** Mute when playback starts. Playback always waits for a user action. */
 	muteByDefault?: boolean;
 	tracks: {
 		name: string;

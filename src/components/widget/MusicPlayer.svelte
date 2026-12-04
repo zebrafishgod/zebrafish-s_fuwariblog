@@ -16,11 +16,11 @@ let playing = $state(false);
 let open = $state(false);
 /** True once the toggle was clicked: the panel then stays put until a click elsewhere. */
 let pinned = $state(false);
-let muted = $state(musicConfig.muteByDefault ?? true);
+let muted = $state(musicConfig.muteByDefault ?? false);
 let progress = $state(0);
 let duration = $state(0);
 let currentTime = $state(0);
-let volume = $state(0.7);
+let volume = $state(0.1);
 let unavailable = $state(false);
 
 let audio: HTMLAudioElement | undefined;
@@ -122,10 +122,11 @@ function seek(event: Event) {
 
 function onVolume(event: Event) {
 	volume = Number((event.currentTarget as HTMLInputElement).value) / 100;
+	muted = volume === 0;
 	pinned = true; // adjusting volume means the pointer is on the panel; keep it there
 	if (audio) {
 		audio.volume = volume;
-		audio.muted = volume === 0;
+		audio.muted = muted;
 	}
 }
 
@@ -147,9 +148,9 @@ onMount(() => {
 	if (!audio) return;
 	audio.volume = volume;
 	audio.muted = muted;
-	// Autoplay is only attempted when the visitor opted in by not muting;
-	// otherwise the first click starts it.
-	if (!muted) void play();
+	// Start at the beginning and wait for the visitor to press play.
+	audio.pause();
+	audio.currentTime = 0;
 	return () => audio?.pause();
 });
 </script>
