@@ -38,18 +38,6 @@ const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
 const hasBannerLink = !!siteConfig.banner.credit.url;
 
-// "Zebrafish" -> "Zebra" + italic "fish"; a title without that suffix renders
-// whole rather than slicing four characters off a word that never had them.
-// Nothing below is emitted when the title *is* the suffix (e.g. "Fish"), since
-// that would leave an empty head.
-const heroWord = siteConfig.title;
-const heroSplit = heroWord.toLowerCase().endsWith("fish")
-	? heroWord.length - 4
-	: heroWord.length;
-const hasHeroSplit = heroSplit > 0 && heroSplit < heroWord.length;
-const heroHead = heroWord.slice(0, heroSplit);
-const heroTail = heroWord.slice(heroSplit);
-
 const mainPanelTop = siteConfig.banner.enable
 	? `calc(${BANNER_HEIGHT}vh - ${MAIN_PANEL_OVERLAPS_BANNER_HEIGHT}rem)`
 	: "5.5rem";
@@ -74,7 +62,7 @@ const mainPanelTop = siteConfig.banner.enable
     <div class="banner-veil" aria-hidden="true"></div>
     <div class="hero-copy">
         <div class="hero-inner">
-            <p class="hero-title"><span>{heroHead}{hasHeroSplit && <em>{heroTail}</em>}</span></p>
+            <p class="hero-title"><span>{siteConfig.title}</span></p>
         </div>
     </div>
     <div class="hero-rail" aria-hidden="true">Scroll</div>

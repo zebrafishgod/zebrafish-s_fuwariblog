@@ -1,16 +1,16 @@
 ---
-title: "MySQL 数据库篇 · 第 6 章：索引与SQL优化"
+title: "数据库 MySQL 篇 · 第 6 章：索引与SQL优化"
 slug: python-mysql-06
 published: 2026-10-17
 updated: 2026-12-02
 description: "先弄懂索引为什么能大幅提升查询速度——它本质是一棵以 B+Tree 组织起来的有序数据结构；再掌握索引的创建与管理语法、InnoDB 里聚集索引与二级索引的分工、回表与覆盖索引的含义；接着学会用执行频次、慢查询日志、profile、`explain` 这套工具定位慢 SQL；最后落地到最左前缀等索引使用规则，以及 insert、order by、limit、count、update 的实战优化。"
-tags: ["数据库篇"]
+tags: ["数据库 MySQL 篇"]
 category: 数据库
 draft: false
 lang: zh_CN
 ---
 
-上一章：[MySQL 数据库篇第 5 章：用户权限、事务与体系结构](/posts/python-mysql-05/) · [课程目录](/posts/python-course/) · 下一章：[MySQL 数据库篇第 7 章：视图、存储过程与触发器](/posts/python-mysql-07/)
+上一章：[数据库 MySQL 篇第 5 章：用户权限、事务与体系结构](/posts/python-mysql-05/) · [课程目录](/posts/python-course/) · 下一章：[数据库 MySQL 篇第 7 章：视图、存储过程与触发器](/posts/python-mysql-07/)
 
 ---
 

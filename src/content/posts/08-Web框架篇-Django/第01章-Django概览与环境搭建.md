@@ -1,16 +1,16 @@
 ---
-title: "Django 篇 · 第 1 章：Django 概览与环境搭建"
+title: "Python Django 篇 · 第 1 章：Django 概览与环境搭建"
 slug: django-01
 published: 2026-11-24
 updated: 2026-12-03
 description: "弄清 Web 框架做了什么，认识 Django 与它的 MTV 结构，用 uv 搭好开发环境，创建博客项目 `myblog`，看懂项目里每个文件的用途，把开发服务器跑起来，并了解\"一次请求在 Django 里经过哪些环节\"。"
-tags: ["Django 篇"]
+tags: ["Python Django 篇"]
 category: Web框架
 draft: false
 lang: zh_CN
 ---
 
-上一章：[爬虫篇第 7 章：httpx 与数据存储](/posts/python-crawler-07/) · [课程目录](/posts/python-course/) · 下一章：[Django 篇第 2 章：应用、路由与视图](/posts/django-02/)
+上一章：[Python 爬虫篇第 7 章：httpx 与数据存储](/posts/python-crawler-07/) · [课程目录](/posts/python-course/) · 下一章：[Python Django 篇第 2 章：应用、路由与视图](/posts/django-02/)
 
 ---
 

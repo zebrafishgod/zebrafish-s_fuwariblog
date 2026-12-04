@@ -1,16 +1,16 @@
 ---
-title: "前端篇（HTML 与 CSS） · 第 6 章：BFC、CSS3与弹性盒"
+title: "前端 HTML 与 CSS 篇 · 第 6 章：BFC、CSS3与弹性盒"
 slug: web-htmlcss-06
 published: 2026-10-29
 updated: 2026-10-29
 description: "块级格式化上下文（BFC）的规则与常见布局疑难，CSS3 的视觉效果、变形、过渡与动画，以及弹性盒与网格两套新布局方案。"
-tags: ["前端篇"]
+tags: ["前端 HTML 与 CSS 篇"]
 category: 前端开发
 draft: false
 lang: zh_CN
 ---
 
-上一章：[前端篇（HTML 与 CSS）第 5 章：多媒体、表单与补充知识](/posts/web-htmlcss-05/) · [课程目录](/posts/python-course/) · 下一章：[前端篇（JavaScript）第 1 章：入门、数据类型与变量](/posts/web-js-01/)
+上一章：[前端 HTML 与 CSS 篇第 5 章：多媒体、表单与补充知识](/posts/web-htmlcss-05/) · [课程目录](/posts/python-course/) · 下一章：[前端 JavaScript 篇第 1 章：入门、数据类型与变量](/posts/web-js-01/)
 
 ---
 

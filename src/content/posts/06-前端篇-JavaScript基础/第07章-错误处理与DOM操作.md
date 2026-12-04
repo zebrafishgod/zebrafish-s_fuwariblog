@@ -1,16 +1,16 @@
 ---
-title: "前端篇（JavaScript） · 第 7 章：错误处理与DOM操作"
+title: "前端 JavaScript 篇 · 第 7 章：错误处理与DOM操作"
 slug: web-js-07
 published: 2026-11-07
 updated: 2026-11-07
 description: "先学会定位和捕获错误（错误类型、try/catch/finally、抛出与堆栈），再集中学习浏览器最核心的 Web API——DOM，包括获取元素、读写属性与内容、增删改节点，用列表增删和穿梭框练手，再学操作样式，用扑克牌巩固，最后用拼图游戏把这一整套 API 串起来。"
-tags: ["前端篇"]
+tags: ["前端 JavaScript 篇"]
 category: 前端开发
 draft: false
 lang: zh_CN
 ---
 
-上一章：[前端篇（JavaScript）第 6 章：正则表达式](/posts/web-js-06/) · [课程目录](/posts/python-course/) · 下一章：[前端篇（JavaScript）第 8 章：事件机制与鼠标事件](/posts/web-js-08/)
+上一章：[前端 JavaScript 篇第 6 章：正则表达式](/posts/web-js-06/) · [课程目录](/posts/python-course/) · 下一章：[前端 JavaScript 篇第 8 章：事件机制与鼠标事件](/posts/web-js-08/)
 
 ---
 

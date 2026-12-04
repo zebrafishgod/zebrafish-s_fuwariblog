@@ -71,20 +71,17 @@ html::before {
 .hero-inner > * { animation: hero-rise 1.2s var(--ease-out) both; }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(1.75rem); } }
 .hero-title {
-  font-family: var(--font-display); font-weight: 400; line-height: .88; letter-spacing: -.035em;
+  font-family: var(--font-display); font-style: italic; font-weight: 400; line-height: .88; letter-spacing: -.035em;
   font-size: clamp(3.75rem, min(12.5vw, 19vh), 10.5rem); margin: 0 0 0 -.05em;
   text-shadow: none; filter: drop-shadow(0 10px 36px oklch(0.2 0.1 var(--hue) / .4));
 }
-.hero-title em {
-  font-style: italic; padding-right: .08em;
-  background: linear-gradient(100deg, #fff 15%, oklch(0.88 0.09 var(--hue)) 55%, #fff 95%);
+.hero-title span {
+  padding-right: .08em;
+  background: linear-gradient(100deg, #fff 15%, oklch(0.9 0.07 var(--hue)) 60%, #fff 95%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 /* ---------- Home overview ---------- */
-.home-overview { margin: 0 0 1rem; padding: 1.6rem 1.9rem 1.5rem; background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--radius-large); box-shadow: var(--card-shadow); }
-.home-overview-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
-.home-overview-heading h1 { font-family: var(--font-serif); font-size: 1.85rem; font-weight: 700; letter-spacing: -.01em; color: var(--ink); margin-top: .55rem; line-height: 1.2; }
 .overview-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); font-size: .78rem; font-weight: 500; white-space: nowrap; padding: .55rem 1rem; border: 1px solid var(--hairline-strong); border-radius: 999px; transition: all .35s var(--ease-out); }
 .overview-link span { transition: transform .35s var(--ease-out); }
 .overview-link:hover { background: var(--ink); color: var(--card-bg); border-color: var(--ink); }
@@ -250,8 +247,6 @@ html.reader-focus #swup-container { grid-column: 1 / -1; }
   .hero-copy { bottom: calc(3.5rem + 1.25rem); }
   .hero-inner { padding: 0 1.25rem; }
   .hero-title { font-size: clamp(3.25rem, 17vw, 5rem); }
-  .home-overview { padding: 1.3rem 1.2rem 1.2rem; }
-  .home-overview-heading h1 { font-size: 1.5rem; }
   .home-stats strong { font-size: 2rem; }
   .home-stats > span { flex-direction: column; gap: .2rem; padding-left: .9rem; }
   .post-card { flex-direction: column-reverse; gap: 1rem; padding: 1.25rem 1.2rem 1.15rem; }
@@ -271,3 +266,100 @@ html.reader-focus #swup-container { grid-column: 1 / -1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Home page ---------- */
+.home-block { margin-bottom: 1rem; }
+.home-welcome { padding: 2rem 2.1rem 1.7rem; }
+.home-welcome h1 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.15; letter-spacing: -.01em; color: var(--ink); margin: .7rem 0 .8rem; }
+.home-intro { color: var(--ink-soft); font-size: .95rem; line-height: 1.9; max-width: 42rem; }
+.home-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; }
+.home-welcome .home-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-block-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: 1.6rem .25rem .8rem; }
+.home-block-head h2 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: .45rem; line-height: 1.2; }
+.path-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.3rem 1.4rem; background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--radius-large); box-shadow: var(--card-shadow); transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .5s var(--ease-out); }
+.path-card:hover { transform: translateY(-2px); border-color: color-mix(in oklch, var(--primary) 34%, var(--hairline)); box-shadow: var(--card-shadow-hover); }
+.path-card strong { font-family: var(--font-serif); font-weight: 650; font-size: 1.1rem; line-height: 1.5; color: var(--ink); }
+.path-card p { color: var(--ink-soft); font-size: .84rem; line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.path-order { font-family: var(--font-display); font-style: italic; font-size: 2rem; line-height: .8; color: var(--primary); }
+.path-meta { margin-top: auto; }
+.recent-list { background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--radius-large); box-shadow: var(--card-shadow); padding: .4rem 1.5rem; }
+.recent-list li + li { border-top: 1px solid var(--hairline); }
+.recent-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .95rem 0; }
+.recent-list a:hover .recent-title { color: var(--primary); }
+.recent-title { font-family: var(--font-serif); font-weight: 600; color: var(--ink); transition: color .3s; }
+.recent-meta { font-family: var(--font-mono); font-size: .66rem; color: var(--ink-soft); white-space: nowrap; }
+@media (max-width: 767px) {
+  .home-welcome { padding: 1.4rem 1.2rem; }
+  .home-welcome .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
+  .home-welcome .home-stats > span:nth-child(3) { padding-left: 0; border-left: 0; }
+  .path-grid { grid-template-columns: 1fr; }
+  .recent-list a { flex-direction: column; gap: .25rem; }
+}
+.series-position { margin: 0 0 .6rem .25rem; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .14em; color: var(--ink-soft); }
+
+/* Home, desktop: sidebar profile and welcome card share one height so their
+   top and bottom edges line up. Both are bottom-anchored (socials / stats). */
+@media (min-width: 1024px) {
+  .lg\:is-home { --home-top-card-h: 24rem; }
+  .lg\:is-home .profile-card, .lg\:is-home .home-welcome { min-height: var(--home-top-card-h); display: flex; flex-direction: column; }
+  .lg\:is-home .profile-socials { margin-top: auto; }
+  .lg\:is-home .home-welcome .home-stats { margin-top: auto; }
+  .lg\:is-home .home-welcome .home-actions { margin-bottom: 1.4rem; }
+}
+/* Same card bottom padding + same bottom-section height => the two hairlines
+   (socials border-top / stats border-top) sit at one y. */
+@media (min-width: 1024px) {
+  .lg\:is-home .profile-card, .lg\:is-home .home-welcome { padding-bottom: 1.5rem; }
+  .lg\:is-home .profile-socials, .lg\:is-home .home-welcome .home-stats { box-sizing: border-box; height: 5.5rem; align-items: center; margin-top: auto; }
+}
+/* Move the shared hairline and everything under it lower, card size unchanged:
+   shorter bottom section + smaller bottom padding. */
+@media (min-width: 1024px) {
+  .lg\:is-home .profile-card, .lg\:is-home .home-welcome { padding-bottom: 1.1rem; }
+  .lg\:is-home .profile-socials, .lg\:is-home .home-welcome .home-stats { height: 4.25rem; padding-top: .5rem; }
+}
+/* Home, desktop: re-flow the area above the shared hairline.
+   Profile: avatar/name/caption/bio form one group centred in the free space.
+   Welcome: eyebrow + title + intro stay at the top, the buttons drop to the
+   bottom of the area so they sit just above the stats line. */
+@media (min-width: 1024px) {
+  .lg\:is-home .profile-avatar { margin-top: auto; }
+  .lg\:is-home .profile-card > p { margin-bottom: auto; text-align: center; padding-bottom: 1rem; }
+  .lg\:is-home .home-welcome .home-actions { margin-top: auto; margin-bottom: 1.4rem; padding-top: 1.2rem; }
+  .lg\:is-home .home-welcome .home-stats { margin-top: 0; }
+  .lg\:is-home .home-welcome h1 { margin-bottom: 1rem; }
+}
+
+/* Featured: stacked rows, title and summary side by side */
+.featured-list { background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--radius-large); box-shadow: var(--card-shadow); padding: .3rem 1.5rem; }
+.featured-list li + li { border-top: 1px solid var(--hairline); }
+.featured-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; gap: 1.5rem; padding: 1.1rem 0; }
+.featured-row strong { font-family: var(--font-serif); font-weight: 650; font-size: 1.05rem; line-height: 1.5; color: var(--ink); transition: color .3s; }
+.featured-row p { color: var(--ink-soft); font-size: .85rem; line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.featured-arrow { color: var(--ink-soft); transition: transform .35s var(--ease-out), color .3s; }
+.featured-row:hover strong, .featured-row:hover .featured-arrow { color: var(--primary); }
+.featured-row:hover .featured-arrow { transform: translateX(3px); }
+.featured-more strong { color: var(--primary); }
+@media (max-width: 767px) {
+  .featured-list { padding: .2rem 1.1rem; }
+  .featured-row { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; }
+  .featured-row p { grid-column: 1; grid-row: 2; }
+  .featured-arrow { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* Welcome intro: larger */
+.home-intro { font-size: 1.1rem; line-height: 1.95; max-width: 46rem; }
+
+/* "More featured": a native checkbox drives the reveal, so it works without JS */
+.featured-extra { display: none; }
+.featured-list:has(.featured-check:checked) .featured-extra { display: list-item; }
+.featured-toggle { position: relative; }
+.featured-check { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.featured-more { cursor: pointer; }
+.featured-check:focus-visible + .featured-more { outline: 1.5px solid var(--ink); outline-offset: 3px; border-radius: .25rem; }
+.featured-more .when-open { display: none; }
+.featured-check:checked + .featured-more .when-open { display: inline; }
+.featured-check:checked + .featured-more .when-closed { display: none; }
+.featured-more .featured-arrow::before { content: "↓"; }
+.featured-check:checked + .featured-more .featured-arrow::before { content: "↑"; }
+.featured-more:hover .featured-arrow { transform: translateY(2px); }

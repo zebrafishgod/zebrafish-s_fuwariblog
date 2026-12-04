@@ -5,13 +5,13 @@ created: 2026-10-13
 published: 2026-10-05
 updated: 2026-11-09
 description: "掌握 TCP/UDP Socket 编程，理解连接、收发数据与粘包问题，通过自定义消息协议和并发服务端练习网络通信。"
-tags: ["网络篇"]
+tags: ["Python 网络篇"]
 category: Python 学习
 draft: false
 lang: zh_CN
 ---
 
-上一章：[网络篇第 1 章：计算机网络基础](/posts/python-network-01/) · [课程目录](/posts/python-course/) · 下一章：[网络篇第 3 章：操作系统与多进程](/posts/python-network-03/)
+上一章：[Python 网络篇第 1 章：计算机网络基础](/posts/python-network-01/) · [课程目录](/posts/python-course/) · 下一章：[Python 网络篇第 3 章：操作系统与多进程](/posts/python-network-03/)
 
 ---
 

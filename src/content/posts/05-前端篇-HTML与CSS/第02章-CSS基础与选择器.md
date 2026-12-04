@@ -1,16 +1,16 @@
 ---
-title: "前端篇（HTML 与 CSS） · 第 2 章：CSS基础与选择器"
+title: "前端 HTML 与 CSS 篇 · 第 2 章：CSS基础与选择器"
 slug: web-htmlcss-02
 published: 2026-10-24
 updated: 2026-10-24
 description: "学习 CSS 语法规则、三种书写位置、基础与进阶选择器、文本样式属性。掌握如何用 CSS 控制网页外观，理解选择器的组合使用，以及层叠、继承与 CSS 属性值计算过程。"
-tags: ["前端篇"]
+tags: ["前端 HTML 与 CSS 篇"]
 category: 前端开发
 draft: false
 lang: zh_CN
 ---
 
-上一章：[前端篇（HTML 与 CSS）第 1 章：前端基础与HTML核心](/posts/web-htmlcss-01/) · [课程目录](/posts/python-course/) · 下一章：[前端篇（HTML 与 CSS）第 3 章：盒模型与视觉格式化](/posts/web-htmlcss-03/)
+上一章：[前端 HTML 与 CSS 篇第 1 章：前端基础与HTML核心](/posts/web-htmlcss-01/) · [课程目录](/posts/python-course/) · 下一章：[前端 HTML 与 CSS 篇第 3 章：盒模型与视觉格式化](/posts/web-htmlcss-03/)
 
 ---
 

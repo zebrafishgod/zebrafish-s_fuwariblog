@@ -80,7 +80,7 @@ onMount(() => {
 	};
 });
 function dateLabel(value: Date | string) {
-	return new Intl.DateTimeFormat("zh-TW", {
+	return new Intl.DateTimeFormat("zh-CN", {
 		year: "numeric",
 		month: "short",
 		day: "numeric",
@@ -90,7 +90,7 @@ function dateLabel(value: Date | string) {
 </script>
 
 <section class="card-base archive-panel" aria-labelledby="archive-title">
-  <p class="eyebrow">EXPLORE THE ARCHIVE</p>
+  <p class="eyebrow">EXPLORE</p>
   <h1 id="archive-title">{filters.saved ? "稍后阅读" : "文章探索"}</h1>
   <p class="section-description">{filters.saved ? "收藏感兴趣的文章，留给下一次静心阅读。收藏只存储在此浏览器。" : "从一个关键词出发，找到下一篇值得阅读的文章。"}</p>
   <div class="archive-controls">

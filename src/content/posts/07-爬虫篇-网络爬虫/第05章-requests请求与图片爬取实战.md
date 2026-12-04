@@ -1,16 +1,16 @@
 ---
-title: "爬虫篇 · 第 5 章：requests 请求与图片爬取实战"
+title: "Python 爬虫篇 · 第 5 章：requests 请求与图片爬取实战"
 slug: python-crawler-05
 published: 2026-11-20
 updated: 2026-11-20
 description: "把标准库 `urllib` 换成更好用的第三方库 requests，掌握 GET/POST、UA 伪装、SSL 证书处理和异常体系；学会用 parsel 按\"一条一条\"提取数据；最后完成一个完整的图片爬取项目，并用生成器把代码拆干净。"
-tags: ["爬虫篇"]
+tags: ["Python 爬虫篇"]
 category: Python 学习
 draft: false
 lang: zh_CN
 ---
 
-上一章：[爬虫篇第 4 章：网页基础与项目环境](/posts/python-crawler-04/) · [课程目录](/posts/python-course/) · 下一章：[爬虫篇第 6 章：数据解析](/posts/python-crawler-06/)
+上一章：[Python 爬虫篇第 4 章：网页基础与项目环境](/posts/python-crawler-04/) · [课程目录](/posts/python-course/) · 下一章：[Python 爬虫篇第 6 章：数据解析](/posts/python-crawler-06/)
 
 ---
 

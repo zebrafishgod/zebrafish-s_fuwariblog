@@ -1,0 +1,111 @@
+---
+import { homeConfig, siteConfig } from "../config";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import {
+	getCategoryList,
+	getRecentlyUpdatedPosts,
+	getSeriesList,
+	getSortedPostsList,
+} from "../utils/content-utils";
+import { formatDateToYYYYMMDD } from "../utils/date-utils";
+import { getPostUrlBySlug, url } from "../utils/url-utils";
+
+const [posts, series, categories, recent] = await Promise.all([
+	getSortedPostsList(),
+	getSeriesList(),
+	getCategoryList(),
+	getRecentlyUpdatedPosts(homeConfig.recentCount),
+]);
+const bySlug = new Map(posts.map((p) => [p.slug, p]));
+const pick = (slugs: string[]) =>
+	slugs
+		.map((slug) => bySlug.get(slug))
+		.filter((p): p is NonNullable<typeof p> => !!p);
+const featured = pick(homeConfig.featured);
+const moreFeatured = pick(homeConfig.moreFeatured);
+const chapterCount = series.reduce((sum, s) => sum + s.posts.length, 0);
+const day = (d: Date | string) => formatDateToYYYYMMDD(new Date(d));
+---
+<MainGridLayout description={siteConfig.description}>
+	<section class="home-block home-welcome card-base" aria-labelledby="welcome-heading">
+		<p class="eyebrow">WELCOME</p>
+		<h1 id="welcome-heading">{siteConfig.subtitle}</h1>
+		<p class="home-intro">{homeConfig.intro}</p>
+		<div class="home-actions">
+			<a class="home-cta" href={url("/posts/python-course/")}>课程目录 <span aria-hidden="true">→</span></a>
+			<a class="overview-link" href={url("/explore/")}>探索全部文章 <span aria-hidden="true">→</span></a>
+			<a class="overview-link" href={url("/about/")}>关于本站 <span aria-hidden="true">→</span></a>
+		</div>
+		<div class="home-stats" aria-label="站点统计">
+			<span><strong>{series.length}</strong> 个系列</span>
+			<span><strong>{chapterCount}</strong> 章笔记</span>
+			<span><strong>{posts.length}</strong> 篇文章</span>
+			<span><strong>{categories.length}</strong> 个分类</span>
+		</div>
+	</section>
+
+	{featured.length > 0 && <section class="home-block" aria-labelledby="featured-heading">
+		<div class="home-block-head"><div><p class="eyebrow">FEATURED</p><h2 id="featured-heading">精选文章</h2></div></div>
+		<ul class="featured-list">
+			{featured.map((post) => (
+				<li>
+					<a class="featured-row" href={getPostUrlBySlug(post.slug)}>
+						<strong>{post.data.title}</strong>
+						<p>{post.data.description}</p>
+						<span class="featured-arrow" aria-hidden="true">→</span>
+					</a>
+				</li>
+			))}
+			{moreFeatured.map((post) => (
+				<li class="featured-extra">
+					<a class="featured-row" href={getPostUrlBySlug(post.slug)}>
+						<strong>{post.data.title}</strong>
+						<p>{post.data.description}</p>
+						<span class="featured-arrow" aria-hidden="true">→</span>
+					</a>
+				</li>
+			))}
+			{moreFeatured.length > 0 && <li class="featured-toggle">
+				<input type="checkbox" id="featured-more" class="featured-check" aria-label="展开更多精选文章"/>
+				<label for="featured-more" class="featured-row featured-more">
+					<strong><span class="when-closed">更多精选文章</span><span class="when-open">收起</span></strong>
+					<p><span class="when-closed">展开查看另外 {moreFeatured.length} 篇精选。</span><span class="when-open">收起额外的精选文章。</span></p>
+					<span class="featured-arrow" aria-hidden="true"></span>
+				</label>
+			</li>}
+		</ul>
+	</section>}
+
+	<section class="home-block" aria-labelledby="paths-heading">
+		<div class="home-block-head"><div><p class="eyebrow">LEARNING PATHS</p><h2 id="paths-heading">学习路径</h2></div><a class="overview-link" href={url("/posts/python-course/")}>课程总目录 <span aria-hidden="true">→</span></a></div>
+		<div class="path-grid">
+			{series.map((s) => {
+				const meta = homeConfig.series[s.order];
+				// Hand-written series TOC if it is configured and exists, else chapter 1.
+				const tocSlug = meta?.toc && bySlug.has(meta.toc) ? meta.toc : s.first.slug;
+				return (
+					<a class="path-card" href={getPostUrlBySlug(tocSlug)}>
+						<span class="path-order">{s.order}</span>
+						<strong>{meta?.name ?? s.key.slice(3)}</strong>
+						<p>{meta?.description ?? ""}</p>
+						<span class="path-meta">{s.posts.length} 章 · 更新于 {day(s.updated)}</span>
+					</a>
+				);
+			})}
+		</div>
+	</section>
+
+	<section class="home-block" aria-labelledby="recent-heading">
+		<div class="home-block-head"><div><p class="eyebrow">THE LATEST</p><h2 id="recent-heading">最近更新</h2></div><a class="overview-link" href={url("/explore/")}>查看全部 <span aria-hidden="true">→</span></a></div>
+		<ol class="recent-list">
+			{recent.map((post) => (
+				<li>
+					<a href={getPostUrlBySlug(post.slug)}>
+						<span class="recent-title">{post.data.title}</span>
+						<span class="recent-meta">{post.data.category || "未分类"} · {day(post.data.updated ?? post.data.published)}</span>
+					</a>
+				</li>
+			))}
+		</ol>
+	</section>
+</MainGridLayout>

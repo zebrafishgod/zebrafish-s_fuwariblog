@@ -1,16 +1,16 @@
 ---
-title: "爬虫篇 · 第 3 章：爬虫入门与 HTTP 协议"
+title: "Python 爬虫篇 · 第 3 章：爬虫入门与 HTTP 协议"
 slug: python-crawler-03
 published: 2026-11-17
 updated: 2026-11-17
 description: "先划清法律红线，再用 urllib 写出第一个爬虫；然后从客户端-服务器模型讲到 URL 的组成，最后把 HTTP 协议从请求格式、状态码一路讲到 1.0/1.1/2/3 四个版本的演进。这一章是整门课的理论地基，后面所有工具都是在实现这套协议。"
-tags: ["爬虫篇"]
+tags: ["Python 爬虫篇"]
 category: Python 学习
 draft: false
 lang: zh_CN
 ---
 
-上一章：[爬虫篇第 2 章：函数与面向对象](/posts/python-crawler-02/) · [课程目录](/posts/python-course/) · 下一章：[爬虫篇第 4 章：网页基础与项目环境](/posts/python-crawler-04/)
+上一章：[Python 爬虫篇第 2 章：函数与面向对象](/posts/python-crawler-02/) · [课程目录](/posts/python-course/) · 下一章：[Python 爬虫篇第 4 章：网页基础与项目环境](/posts/python-crawler-04/)
 
 ---
 

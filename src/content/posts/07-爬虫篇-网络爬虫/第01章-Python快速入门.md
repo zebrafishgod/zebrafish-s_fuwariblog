@@ -1,16 +1,16 @@
 ---
-title: "爬虫篇 · 第 1 章：Python 快速入门"
+title: "Python 爬虫篇 · 第 1 章：Python 快速入门"
 slug: python-crawler-01
 published: 2026-11-15
 updated: 2026-11-15
 description: "先弄清楚爬虫能干什么，再把开发环境搭起来，最后把后面要用到的基础语法过一遍——变量、字符串、分支、循环、四种容器。这一章是热身，也是后面所有章节的地基。"
-tags: ["爬虫篇"]
+tags: ["Python 爬虫篇"]
 category: Python 学习
 draft: false
 lang: zh_CN
 ---
 
-上一章：[前端篇（JavaScript）第 12 章：函数技巧与浏览器原理](/posts/web-js-12/) · [课程目录](/posts/python-course/) · 下一章：[爬虫篇第 2 章：函数与面向对象](/posts/python-crawler-02/)
+上一章：[前端 JavaScript 篇第 12 章：函数技巧与浏览器原理](/posts/web-js-12/) · [课程目录](/posts/python-course/) · 下一章：[Python 爬虫篇第 2 章：函数与面向对象](/posts/python-crawler-02/)
 
 ---
 

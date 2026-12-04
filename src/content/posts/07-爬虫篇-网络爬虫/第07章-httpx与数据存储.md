@@ -1,16 +1,16 @@
 ---
-title: "爬虫篇 · 第 7 章：httpx 与数据存储"
+title: "Python 爬虫篇 · 第 7 章：httpx 与数据存储"
 slug: python-crawler-07
 published: 2026-11-23
 updated: 2026-11-23
 description: "先补齐 robots 协议和 HTTP 基本认证这两块拼图；再用 httpx 解决\"requests 打不开某些网站\"的协议问题；最后把爬到的数据落到磁盘——文本文件、MySQL、MongoDB 三种方案各讲一遍。"
-tags: ["爬虫篇"]
+tags: ["Python 爬虫篇"]
 category: Python 学习
 draft: false
 lang: zh_CN
 ---
 
-上一章：[爬虫篇第 6 章：数据解析](/posts/python-crawler-06/) · [课程目录](/posts/python-course/) · 下一章：[Django 篇第 1 章：Django 概览与环境搭建](/posts/django-01/)
+上一章：[Python 爬虫篇第 6 章：数据解析](/posts/python-crawler-06/) · [课程目录](/posts/python-course/) · 下一章：[Python Django 篇第 1 章：Django 概览与环境搭建](/posts/django-01/)
 
 ---
 

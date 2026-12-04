@@ -1,14 +1,21 @@
 ---
-import ArchivePanel from "@components/ArchivePanel.svelte";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPostsList } from "../utils/content-utils";
-
-const sortedPostsList = await getSortedPostsList();
+// Legacy URL: /archive/ became /explore/. Static hosting cannot forward the
+// query string in a redirect rule, so this page does it client-side and keeps
+// old bookmarks such as /archive/?tag=Web or /archive/?saved=true working.
+import { url } from "../utils/url-utils";
+const target = url("/explore/");
 ---
-
-<MainGridLayout title={i18n(I18nKey.archive)}>
-    <ArchivePanel sortedPosts={sortedPostsList} client:load></ArchivePanel>
-</MainGridLayout>
-
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>正在前往探索页…</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <noscript><meta http-equiv="refresh" content={`0; url=${target}`} /></noscript>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target + location.search + location.hash);
+    </script>
+  </head>
+  <body><a href={target}>前往探索页</a></body>
+</html>

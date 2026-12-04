@@ -1,16 +1,16 @@
 ---
-title: "前端篇（HTML 与 CSS） · 第 1 章：前端基础与HTML核心"
+title: "前端 HTML 与 CSS 篇 · 第 1 章：前端基础与HTML核心"
 slug: web-htmlcss-01
 published: 2026-10-22
 updated: 2026-12-03
 description: "理解前端与HTML/CSS的作用、掌握开发环境搭建、HTML文档结构、语义化原则、常用元素（标题、段落、链接、图片、列表）及容器元素的使用。"
-tags: ["前端篇"]
+tags: ["前端 HTML 与 CSS 篇"]
 category: 前端开发
 draft: false
 lang: zh_CN
 ---
 
-上一章：[MySQL 数据库篇第 9 章：InnoDB引擎与常用工具](/posts/python-mysql-09/) · [课程目录](/posts/python-course/) · 下一章：[前端篇（HTML 与 CSS）第 2 章：CSS基础与选择器](/posts/web-htmlcss-02/)
+上一章：[数据库 MySQL 篇第 9 章：InnoDB引擎与常用工具](/posts/python-mysql-09/) · [课程目录](/posts/python-course/) · 下一章：[前端 HTML 与 CSS 篇第 2 章：CSS基础与选择器](/posts/web-htmlcss-02/)
 
 ---
 

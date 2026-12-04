@@ -18,12 +18,32 @@ export interface PostFilters {
 	sort: "newest" | "oldest" | "title";
 }
 
+/**
+ * Tags that were renamed. Old bookmarks and shared links such as
+ * /explore/?tag=数据库篇 keep working by being mapped to the current name.
+ * `前端篇` was shared by two series and is now split, so it maps to both.
+ */
+export const LEGACY_TAGS: Record<string, string[]> = {
+	基础篇: ["Python 基础篇"],
+	进阶篇: ["Python 进阶篇"],
+	网络篇: ["Python 网络篇"],
+	爬虫篇: ["Python 爬虫篇"],
+	"Django 篇": ["Python Django 篇"],
+	数据库篇: ["数据库 MySQL 篇"],
+	"MySQL 数据库篇": ["数据库 MySQL 篇"],
+	前端篇: ["前端 HTML 与 CSS 篇", "前端 JavaScript 篇"],
+};
+
 export function parsePostFilters(params: URLSearchParams): PostFilters {
 	const sort = params.get("sort");
 	return {
 		query: params.get("q") || "",
 		categories: params.getAll("category"),
-		tags: params.getAll("tag"),
+		tags: [
+			...new Set(
+				params.getAll("tag").flatMap((tag) => LEGACY_TAGS[tag] ?? [tag]),
+			),
+		],
 		uncategorized: params.get("uncategorized") === "true",
 		saved: params.get("saved") === "true",
 		sort: sort === "oldest" || sort === "title" ? sort : "newest",

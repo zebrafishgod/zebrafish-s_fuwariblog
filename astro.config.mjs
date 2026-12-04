@@ -30,6 +30,10 @@ export default defineConfig({
 	base: "/",
 	trailingSlash: "always",
 	redirects: {
+		// The home page used to be a paginated list of every post.
+		...Object.fromEntries(
+			Array.from({ length: 12 }, (_, i) => [`/${i + 2}/`, "/explore/"]),
+		),
 		"/posts/python-expert-01/": "/posts/python-network-01/",
 		"/posts/python-expert-02/": "/posts/python-network-02/",
 		"/posts/python-expert-03/": "/posts/python-network-03/",
@@ -107,7 +111,8 @@ export default defineConfig({
 			}
 		}),
         svelte(),
-		sitemap(),
+		// /archive/ is a redirect stub kept for old bookmarks; keep it out of the sitemap.
+		sitemap({ filter: (page) => !page.endsWith("/archive/") }),
 	],
 	markdown: {
 		remarkPlugins: [

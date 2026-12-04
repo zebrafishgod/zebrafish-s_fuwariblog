@@ -1,5 +1,6 @@
 import type {
 	ExpressiveCodeConfig,
+	HomeConfig,
 	LicenseConfig,
 	MusicConfig,
 	NavBarConfig,
@@ -47,8 +48,8 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		LinkPreset.Archive,
-		{ name: "稍后阅读", url: "/archive/?saved=true" },
+		LinkPreset.Explore,
+		{ name: "稍后阅读", url: "/explore/?saved=true" },
 		LinkPreset.About,
 		{
 			name: "GitHub",
@@ -74,6 +75,36 @@ export const profileConfig: ProfileConfig = {
 			url: "https://github.com/zebrafishgod",
 		},
 	],
+};
+
+export const homeConfig: HomeConfig = {
+	intro:
+		"这里是 Zebrafish 的学习笔记：从 Python 到数据库、前端与 Web 框架，按章节成系列，边学边记，持续更新。",
+	// Slugs, in display order.
+	featured: ["python-course"],
+	// Shown after clicking "更多精选文章".
+	moreFeatured: [
+		"python-network-01",
+		"python-mysql-01",
+		"web-htmlcss-01",
+		"web-js-01",
+		"python-crawler-01",
+	],
+	// Keyed by the two-digit prefix of each folder under src/content/posts.
+	// `toc`: slug of the hand-written table-of-contents post for that series.
+	// Add it once the post exists, e.g. toc: "python-basics-toc"; until then the
+	// card links to chapter 1.
+	series: {
+		"01": { name: "Python 基础", description: "从环境搭建到正则与日志，打牢语法根基。", toc: "python-basics-toc" },
+		"02": { name: "Python 进阶", description: "面向对象、反射与元类、异常处理。", toc: "python-advanced-toc" },
+		"03": { name: "Python 网络", description: "Socket、多进程多线程、协程与异步 IO。", toc: "python-network-toc" },
+		"04": { name: "MySQL 数据库", description: "建表查询、索引优化、事务与锁。", toc: "python-mysql-toc" },
+		"05": { name: "HTML 与 CSS", description: "页面结构、盒模型、定位与弹性布局。", toc: "web-htmlcss-toc" },
+		"06": { name: "JavaScript 基础", description: "语言核心、DOM、事件与浏览器原理。", toc: "web-js-toc" },
+		"07": { name: "网络爬虫", description: "HTTP、requests/httpx、数据解析与存储。", toc: "python-crawler-toc" },
+		"08": { name: "Django", description: "路由、模型、Admin、表单到性能优化。", toc: "django-toc" },
+	},
+	recentCount: 6,
 };
 
 export const licenseConfig: LicenseConfig = {

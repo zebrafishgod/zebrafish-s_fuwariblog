@@ -4,7 +4,7 @@ import type { Translation } from "../translation";
 export const zh_TW: Translation = {
 	[Key.home]: "首页",
 	[Key.about]: "关于",
-	[Key.archive]: "归档",
+	[Key.explore]: "探索",
 	[Key.search]: "搜索",
 
 	[Key.tags]: "标签",

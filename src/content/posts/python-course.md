@@ -1,18 +1,18 @@
 ---
-title: "课程目录：Python、数据库、前端与 Django"
+title: Zebrafish的课程目录
 slug: python-course
 published: 2026-10-14
 updated: 2026-12-04
-description: "按章节系统学习：Python 基础、进阶与网络篇，MySQL 数据库，HTML/CSS 与 JavaScript 前端，网络爬虫实战，以及 Django Web 框架，共 66 章，并附电商系统案例入口。"
-tags: ["学习路线"]
+description: Zebrafish的课程目录
+tags:
+  - 学习路线
 category: Python 学习
 draft: false
 lang: zh_CN
 ---
 
-本系列共 **66 章**：Python 的**基础篇 12 章**、**进阶篇 4 章**、**网络篇 5 章**，以及配套的 **MySQL 9 章**、**HTML 与 CSS 6 章**、**JavaScript 12 章**、**网络爬虫 7 章**和 **Django 前 11 章**。建议先学 Python 基础，再进入面向对象与异常处理；网络编程、并发与异步编程之后，可以接着学数据库与前端，最后用爬虫和 Django 做综合实战。每章包含知识讲解、代码示例、小结和练习。
 
-## 基础篇
+## Python 基础篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ lang: zh_CN
 | 第 11 章 | [常用内置模块](/posts/python-basics-11/) | 2026-09-26 |
 | 第 12 章 | [正则表达式与日志](/posts/python-basics-12/) | 2026-09-27 |
 
-## 进阶篇
+## Python 进阶篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ lang: zh_CN
 | 第 3 章 | [反射、魔法方法与元类](/posts/python-advanced-03/) | 2026-10-01 |
 | 第 4 章 | [内置函数与异常处理](/posts/python-advanced-04/) | 2026-10-03 |
 
-## 网络篇
+## Python 网络篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ lang: zh_CN
 | 第 4 章 | [多线程与池](/posts/python-network-04/) | 2026-10-08 |
 | 第 5 章 | [协程、IO模型与异步编程](/posts/python-network-05/) | 2026-10-09 |
 
-## 数据库篇（MySQL）
+## 数据库 MySQL 篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ lang: zh_CN
 | 第 8 章 | [锁](/posts/python-mysql-08/) | 2026-10-20 |
 | 第 9 章 | [InnoDB引擎与常用工具](/posts/python-mysql-09/) | 2026-10-21 |
 
-## 前端篇（HTML 与 CSS）
+## 前端 HTML 与 CSS 篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ lang: zh_CN
 | 第 5 章 | [多媒体、表单与补充知识](/posts/web-htmlcss-05/) | 2026-10-28 |
 | 第 6 章 | [BFC、CSS3与弹性盒](/posts/web-htmlcss-06/) | 2026-10-29 |
 
-## 前端篇（JavaScript）
+## 前端 JavaScript 篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ lang: zh_CN
 | 第 11 章 | [原型、属性描述符与执行机制](/posts/web-js-11/) | 2026-11-12 |
 | 第 12 章 | [函数技巧与浏览器原理](/posts/web-js-12/) | 2026-11-14 |
 
-## 爬虫篇
+## Python 爬虫篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ lang: zh_CN
 | 第 6 章 | [数据解析](/posts/python-crawler-06/) | 2026-11-21 |
 | 第 7 章 | [httpx 与数据存储](/posts/python-crawler-07/) | 2026-11-23 |
 
-## Django 篇
+## Python Django 篇
 
 | 章节 | 主题 | 发布日期 |
 | --- | --- | --- |
@@ -117,8 +117,6 @@ lang: zh_CN
 | 第 9 章 | [表单](/posts/django-09/) | 2026-12-05 |
 | 第 10 章 | [切换到 MySQL](/posts/django-10/) | 2026-12-06 |
 | 第 11 章 | [事务、原生 SQL 与性能优化](/posts/django-11/) | 2026-12-07 |
-
-Django 第 12—17 章暂未上传，后续补充。
 
 ## 实践案例
 

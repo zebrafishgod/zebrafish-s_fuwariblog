@@ -90,3 +90,32 @@ test("storage denial does not crash readers or report a saved bookmark", () => {
   assert.equal(toggleBookmark("alpha"), false);
 });
 
+
+import { highlight, mergeHits, searchIndex } from "../src/utils/search.ts";
+const index = [
+  { url: "/posts/a/", title: "Python 装饰器", description: "闭包与语法糖", tags: ["基础篇"], category: "Python 学习" },
+  { url: "/posts/b/", title: "MySQL 索引", description: "讲解 Python 连接数据库", tags: ["数据库篇"], category: "数据库" },
+];
+test("metadata search ranks title above description and requires every term", () => {
+  assert.deepEqual(searchIndex(index, "python").map(h => h.url), ["/posts/a/", "/posts/b/"]);
+  assert.deepEqual(searchIndex(index, "ＰＹＴＨＯＮ 索引").map(h => h.url), ["/posts/b/"]);
+  assert.deepEqual(searchIndex(index, "不存在"), []);
+  assert.deepEqual(searchIndex(index, "   "), []);
+});
+test("mergeHits de-duplicates by URL ignoring the trailing slash", () => {
+  const a = [{ url: "/posts/a/", title: "A", excerpt: "", score: 1 }];
+  const b = [{ url: "/posts/a", title: "A", excerpt: "x", score: 0 }, { url: "/posts/c/", title: "C", excerpt: "", score: 0 }];
+  assert.deepEqual(mergeHits(a, b).map(h => h.url), ["/posts/a/", "/posts/c/"]);
+});
+test("highlight marks matches case-insensitively and escapes regex characters", () => {
+  assert.deepEqual(highlight("Hello World", "world"), [{ text: "Hello ", mark: false }, { text: "World", mark: true }]);
+  assert.doesNotThrow(() => highlight("a.b (c)", "(c) ."));
+});
+
+test("legacy tag links map to the renamed tags", () => {
+  assert.deepEqual(filters("tag=数据库篇").tags, ["数据库 MySQL 篇"]);
+  assert.deepEqual(filters("tag=MySQL 数据库篇").tags, ["数据库 MySQL 篇"]);
+  assert.deepEqual(filters("tag=前端篇").tags, ["前端 HTML 与 CSS 篇", "前端 JavaScript 篇"]);
+  assert.deepEqual(filters("tag=Django 篇&tag=Python Django 篇").tags, ["Python Django 篇"]);
+  assert.deepEqual(filters("tag=Web").tags, ["Web"]);
+});

@@ -1,16 +1,16 @@
 ---
-title: "Django 篇 · 第 7 章：Admin 后台管理"
+title: "Python Django 篇 · 第 7 章：Admin 后台管理"
 slug: django-07
 published: 2026-12-02
 updated: 2026-12-03
 description: "启用 Django 自带的后台，创建管理员，注册模型；定制列表页（显示列、筛选、搜索、日期导航）、编辑页（分组、只读、多对多选择）、内联编辑评论、批量操作，以及保存时的钩子函数。用不到一百行配置，得到一套能管理整个博客内容的后台。"
-tags: ["Django 篇"]
+tags: ["Python Django 篇"]
 category: Web框架
 draft: false
 lang: zh_CN
 ---
 
-上一章：[Django 篇第 6 章：模型关系与关联查询](/posts/django-06/) · [课程目录](/posts/python-course/) · 下一章：[Django 篇第 8 章：视图进阶：分页、类视图与错误页](/posts/django-08/)
+上一章：[Python Django 篇第 6 章：模型关系与关联查询](/posts/django-06/) · [课程目录](/posts/python-course/) · 下一章：[Python Django 篇第 8 章：视图进阶：分页、类视图与错误页](/posts/django-08/)
 
 ---
 

@@ -1,16 +1,16 @@
 ---
-title: "前端篇（JavaScript） · 第 10 章：BOM"
+title: "前端 JavaScript 篇 · 第 10 章：BOM"
 slug: web-js-10
 published: 2026-11-11
 updated: 2026-11-11
 description: "把浏览器本身当成一个对象来操作。先认识 BOM 与 window，吃透定时器（`setTimeout`/`setInterval`、清除、回调里的 `this`、为什么计时不准），再用 `location`、`history`、`navigator`、`screen` 等对象拿到地址栏、历史记录、屏幕信息；最后用学到的知识做一个完整的无缝轮播图。"
-tags: ["前端篇"]
+tags: ["前端 JavaScript 篇"]
 category: 前端开发
 draft: false
 lang: zh_CN
 ---
 
-上一章：[前端篇（JavaScript）第 9 章：键盘、表单、窗口与其他事件](/posts/web-js-09/) · [课程目录](/posts/python-course/) · 下一章：[前端篇（JavaScript）第 11 章：原型、属性描述符与执行机制](/posts/web-js-11/)
+上一章：[前端 JavaScript 篇第 9 章：键盘、表单、窗口与其他事件](/posts/web-js-09/) · [课程目录](/posts/python-course/) · 下一章：[前端 JavaScript 篇第 11 章：原型、属性描述符与执行机制](/posts/web-js-11/)
 
 ---
 

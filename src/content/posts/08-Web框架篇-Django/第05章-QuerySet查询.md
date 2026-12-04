@@ -1,16 +1,16 @@
 ---
-title: "Django 篇 · 第 5 章：QuerySet 查询"
+title: "Python Django 篇 · 第 5 章：QuerySet 查询"
 slug: django-05
 published: 2026-11-29
 updated: 2026-12-03
 description: "理解 QuerySet 的惰性与缓存，掌握 `filter`/`exclude`/`get`、排序、切片、`values`，常用的字段查找（`__contains`、`__gt`、`__in` 等），`Q` 与 `F` 表达式，聚合与分组，批量更新和删除，以及给模型加自定义的查询方法。"
-tags: ["Django 篇"]
+tags: ["Python Django 篇"]
 category: Web框架
 draft: false
 lang: zh_CN
 ---
 
-上一章：[Django 篇第 4 章：模型与数据库迁移](/posts/django-04/) · [课程目录](/posts/python-course/) · 下一章：[Django 篇第 6 章：模型关系与关联查询](/posts/django-06/)
+上一章：[Python Django 篇第 4 章：模型与数据库迁移](/posts/django-04/) · [课程目录](/posts/python-course/) · 下一章：[Python Django 篇第 6 章：模型关系与关联查询](/posts/django-06/)
 
 ---
 

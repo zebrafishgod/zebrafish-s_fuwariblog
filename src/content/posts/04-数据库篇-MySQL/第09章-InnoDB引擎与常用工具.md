@@ -1,16 +1,16 @@
 ---
-title: "MySQL 数据库篇 · 第 9 章：InnoDB引擎与常用工具"
+title: "数据库 MySQL 篇 · 第 9 章：InnoDB引擎与常用工具"
 slug: python-mysql-09
 published: 2026-10-21
 updated: 2026-10-21
 description: "深入 InnoDB 的存储结构与运行机制，理解 redo log、undo log 如何实现事务的持久性与原子性，吃透 MVCC（多版本并发控制）的三大组成与 ReadView 访问规则；最后整理 MySQL 常用的命令行工具，重点掌握 mysqldump 的备份与恢复。"
-tags: ["数据库篇"]
+tags: ["数据库 MySQL 篇"]
 category: 数据库
 draft: false
 lang: zh_CN
 ---
 
-上一章：[MySQL 数据库篇第 8 章：锁](/posts/python-mysql-08/) · [课程目录](/posts/python-course/) · 下一章：[前端篇（HTML 与 CSS）第 1 章：前端基础与HTML核心](/posts/web-htmlcss-01/)
+上一章：[数据库 MySQL 篇第 8 章：锁](/posts/python-mysql-08/) · [课程目录](/posts/python-course/) · 下一章：[前端 HTML 与 CSS 篇第 1 章：前端基础与HTML核心](/posts/web-htmlcss-01/)
 
 ---
 

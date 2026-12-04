@@ -48,7 +48,7 @@ export type Favicon = {
 
 export enum LinkPreset {
 	Home = 0,
-	Archive = 1,
+	Explore = 1,
 	About = 2,
 }
 
@@ -88,6 +88,26 @@ export type MusicConfig = {
 		url: string;
 		cover?: string;
 	}[];
+};
+
+export type HomeConfig = {
+	/** One-line pitch shown under the hero title. */
+	intro: string;
+	/** Post slugs to feature on the home page, in display order. */
+	featured: string[];
+	/** Extra featured slugs, revealed by the "more" button under the featured list. */
+	moreFeatured: string[];
+	/** Display name and blurb for each numbered series folder, keyed by its two-digit prefix. */
+	series: Record<
+		string,
+		{
+			name: string;
+			description: string;
+			/** Slug of the hand-written table-of-contents post for this series. Falls back to chapter 1 when unset or unknown. */
+			toc?: string;
+		}
+	>;
+	recentCount: number;
 };
 
 export type LicenseConfig = {

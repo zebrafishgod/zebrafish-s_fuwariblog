@@ -4,7 +4,7 @@ published: 2026-09-11
 description: A simple example of a Markdown blog post.
 tags: [Fuwari]
 category: Fuwari
-draft: false
+draft: true
 ---
 
 # An h1 header

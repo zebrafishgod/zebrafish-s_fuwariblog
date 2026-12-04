@@ -1,16 +1,16 @@
 ---
-title: "Django 篇 · 第 10 章：切换到 MySQL"
+title: "Python Django 篇 · 第 10 章：切换到 MySQL"
 slug: django-10
 published: 2026-12-06
 updated: 2026-12-06
 description: "弄清 Django 5.2 对 MySQL 的版本要求（以及本机是 MySQL 5.7 时怎么办），创建数据库和专用账号，安装驱动 mysqlclient，用环境变量配置 `DATABASES`，把 SQLite 里的博客数据迁移过去，并了解 MySQL 与 SQLite 在行为上的几个差异。"
-tags: ["Django 篇"]
+tags: ["Python Django 篇"]
 category: Web框架
 draft: false
 lang: zh_CN
 ---
 
-上一章：[Django 篇第 9 章：表单](/posts/django-09/) · [课程目录](/posts/python-course/) · 下一章：[Django 篇第 11 章：事务、原生 SQL 与性能优化](/posts/django-11/)
+上一章：[Python Django 篇第 9 章：表单](/posts/django-09/) · [课程目录](/posts/python-course/) · 下一章：[Python Django 篇第 11 章：事务、原生 SQL 与性能优化](/posts/django-11/)
 
 ---
 
@@ -24,7 +24,7 @@ lang: zh_CN
 - 没有用户和权限管理；
 - 数据库文件和程序在同一台机器上，难以单独备份、扩容。
 
-MySQL 是独立运行的数据库服务，有用户权限，可以远程连接，有成熟的备份和主从复制方案，也是国内最常见的选择。数据库篇已经学过 MySQL 本身，这一章只关心**怎么让 Django 连上它**。
+MySQL 是独立运行的数据库服务，有用户权限，可以远程连接，有成熟的备份和主从复制方案，也是国内最常见的选择。数据库 MySQL 篇已经学过 MySQL 本身，这一章只关心**怎么让 Django 连上它**。
 
 模型、迁移、ORM 查询的写法都不用改，这也是用 ORM 的好处，要改的只有配置。
 
@@ -62,7 +62,7 @@ NotSupportedError: MySQL 8.0.11 or later is required (found 5.7.44).
 
 ## 10.3 准备数据库和账号
 
-用管理员账号（如 `root`）登录 MySQL，执行下面的语句。数据库篇已经讲过这些 SQL，这里给出的是 Django 项目需要的具体写法。
+用管理员账号（如 `root`）登录 MySQL，执行下面的语句。数据库 MySQL 篇已经讲过这些 SQL，这里给出的是 Django 项目需要的具体写法。
 
 ```sql
 CREATE DATABASE myblog CHARACTER SET utf8mb4;

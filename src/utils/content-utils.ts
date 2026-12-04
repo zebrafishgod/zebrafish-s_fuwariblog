@@ -112,3 +112,88 @@ export async function getCategoryList(): Promise<Category[]> {
 	}
 	return ret;
 }
+
+/**
+ * Series key = the numbered top-level folder a post lives in, e.g. "01-基础篇-Python基础".
+ * A hand-written table of contents (file named 目录.md / toc.md / index.md) lives in
+ * the folder but is not a chapter, so it has no series key.
+ */
+export function getSeriesKey(entryId: string): string | null {
+	const [first, ...rest] = entryId.split("/");
+	if (!rest.length || !/^\d{2}-/.test(first)) return null;
+	const file = rest[rest.length - 1].replace(/\.mdx?$/i, "").toLowerCase();
+	return ["目录", "toc", "index"].includes(file) ? null : first;
+}
+
+export type Series = {
+	key: string;
+	order: string;
+	posts: PostForList[];
+	/** Earliest chapter, i.e. where a reader should start. */
+	first: PostForList;
+	updated: Date;
+};
+
+/** Series ordered by folder number, chapters ordered by file name (第01章, 第02章 …). */
+let seriesCache: Promise<Series[]> | undefined;
+export function getSeriesList(): Promise<Series[]> {
+	// Every post page asks for its series; computing it once per build avoids
+	// re-reading and re-sorting the whole collection ~70 times. Dev keeps it
+	// fresh so edited posts show up without a restart.
+	if (!import.meta.env.PROD) return buildSeriesList();
+	seriesCache ??= buildSeriesList();
+	return seriesCache;
+}
+async function buildSeriesList(): Promise<Series[]> {
+	const all = await getCollection("posts", ({ data }) =>
+		import.meta.env.PROD ? data.draft !== true : true,
+	);
+	const groups = new Map<string, typeof all>();
+	for (const post of all) {
+		const key = getSeriesKey(post.id);
+		if (!key) continue;
+		groups.set(key, [...(groups.get(key) ?? []), post]);
+	}
+	return [...groups.entries()]
+		.sort(([a], [b]) => a.localeCompare(b))
+		.map(([key, entries]) => {
+			const posts = entries
+				.sort((a, b) => a.id.localeCompare(b.id, "zh-CN", { numeric: true }))
+				.map((p) => ({ slug: p.slug, data: p.data }));
+			const updated = new Date(
+				Math.max(
+					...posts.map((p) =>
+						new Date(p.data.updated ?? p.data.published).getTime(),
+					),
+				),
+			);
+			return { key, order: key.slice(0, 2), posts, first: posts[0], updated };
+		});
+}
+
+/** Position of a post inside its series, or null for standalone posts. */
+export async function getSeriesContext(entryId: string, slug: string) {
+	const key = getSeriesKey(entryId);
+	if (!key) return null;
+	const series = (await getSeriesList()).find((s) => s.key === key);
+	if (!series) return null;
+	const index = series.posts.findIndex((p) => p.slug === slug);
+	if (index < 0) return null;
+	return {
+		key,
+		index,
+		total: series.posts.length,
+		prev: series.posts[index - 1] ?? null,
+		next: series.posts[index + 1] ?? null,
+	};
+}
+
+/** Newest activity first, using `updated` when present. */
+export async function getRecentlyUpdatedPosts(limit: number) {
+	const posts = await getSortedPostsList();
+	const stamp = (p: PostForList) =>
+		new Date(p.data.updated ?? p.data.published).getTime();
+	return [...posts]
+		.sort((a, b) => stamp(b) - stamp(a) || a.slug.localeCompare(b.slug))
+		.slice(0, limit);
+}

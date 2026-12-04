@@ -1,16 +1,16 @@
 ---
-title: "Django 篇 · 第 11 章：事务、原生 SQL 与性能优化"
+title: "Python Django 篇 · 第 11 章：事务、原生 SQL 与性能优化"
 slug: django-11
 published: 2026-12-07
 updated: 2026-12-07
 description: "用 `transaction.atomic` 保证一组操作\"要么全成功，要么全失败\"，理解保存点和 `on_commit`；在 ORM 不够用时写原生 SQL（并避免 SQL 注入）；用索引和约束让数据库更快、更可靠；手写一个数据迁移；最后用 `explain`、`defer`、批量操作等手段排查和优化查询。"
-tags: ["Django 篇"]
+tags: ["Python Django 篇"]
 category: Web框架
 draft: false
 lang: zh_CN
 ---
 
-上一章：[Django 篇第 10 章：切换到 MySQL](/posts/django-10/) · [课程目录](/posts/python-course/)
+上一章：[Python Django 篇第 10 章：切换到 MySQL](/posts/django-10/) · [课程目录](/posts/python-course/)
 
 ---
 
@@ -20,7 +20,7 @@ lang: zh_CN
 
 ### 11.1.1 为什么需要事务
 
-数据库篇讲过事务的 ACID。放到 Django 项目里，典型场景是：一个业务动作需要写多张表，写到一半出错，已经写入的部分不应该留下来。
+数据库 MySQL 篇讲过事务的 ACID。放到 Django 项目里，典型场景是：一个业务动作需要写多张表，写到一半出错，已经写入的部分不应该留下来。
 
 例如"创建分类，同时在这个分类下创建第一篇文章"。如果分类创建成功了，文章创建时出错，就会留下一个空分类。
 
@@ -229,7 +229,7 @@ LIKE 的通配符 `%` 要放在**参数**里（`["%Django%"]`），不能写在 
 
 ### 11.3.1 索引为什么重要
 
-数据库篇讲过：没有索引时，按条件查询要扫描整张表；有合适的索引时，可以直接定位。表只有几十行时看不出差别，数据量大了，差距会非常大。
+数据库 MySQL 篇讲过：没有索引时，按条件查询要扫描整张表；有合适的索引时，可以直接定位。表只有几十行时看不出差别，数据量大了，差距会非常大。
 
 在 Django 里，下面这几种方式会建索引：
 
@@ -283,7 +283,7 @@ Article.objects.filter(status="published").order_by("-created_at").explain()
 再对比一个用不上索引的查询，`filter(views__gt=100).explain()` 得到的仍然是 `SCAN` 加 `USE TEMP B-TREE FOR ORDER BY`。
 
 > [!note] 补充
-> `explain()` 的输出格式因数据库而异：SQLite 是上面这种简短形式；MySQL 返回的是一张表，需要关注 `type`（`ALL` 表示全表扫描，`ref`、`range` 等表示用了索引）、`key`（用了哪个索引）、`rows`（预计扫描行数）。读法在数据库篇第 6 章讲过，本册没有在 MySQL 上实测。
+> `explain()` 的输出格式因数据库而异：SQLite 是上面这种简短形式；MySQL 返回的是一张表，需要关注 `type`（`ALL` 表示全表扫描，`ref`、`range` 等表示用了索引）、`key`（用了哪个索引）、`rows`（预计扫描行数）。读法在数据库 MySQL 篇第 6 章讲过，本册没有在 MySQL 上实测。
 
 索引也有代价：占空间，并且每次写入都要维护。**不要给所有字段都建索引**，只给确实频繁用于过滤、排序、关联的字段建。组合索引还要遵守最左前缀原则，字段顺序影响它能否被用到。
 
