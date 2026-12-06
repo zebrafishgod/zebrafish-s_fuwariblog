@@ -363,3 +363,7 @@ html.reader-focus #swup-container { grid-column: 1 / -1; }
 .featured-more .featured-arrow::before { content: "↓"; }
 .featured-check:checked + .featured-more .featured-arrow::before { content: "↑"; }
 .featured-more:hover .featured-arrow { transform: translateY(2px); }
+
+/* Primary variant of the shared pill button (home: 课程目录) */
+.overview-link.is-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+.overview-link.is-primary:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); opacity: .9; }
